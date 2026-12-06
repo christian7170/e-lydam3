@@ -1,0 +1,3116 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-LYDAM — Elle s'habille, elle brille | Lomé - Togo 2000</title>
+  <meta name="description" content="Boutique E-LYDAM à Lomé - Togo 2000 : Vêtements, Parfums, Sacs et Bijoux. Elle s'habille, elle brille. Commandez facilement sur WhatsApp au 91 81 81 19." />
+
+  <!-- Typographie Google Fonts : Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuration Tailwind personnalisée : Thème Bleu Nuit Royal & Doré Champagne -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#FAF8F3',          // Crème nacré / Ivoire doux
+              surface: '#FFFFFF',     // Blanc pur
+              dark: '#0B1C47',        // Bleu nuit royal profond
+              royal: '#132A63',       // Bleu royal soutenu
+              accent: '#C89D4C',      // Doré champagne élégant
+              accentHover: '#B38736', // Doré riche au survol
+              goldLight: '#F6EEDB',   // Reflet doré doux
+              muted: '#5A647E',       // Gris-bleu raffiné
+            }
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(11, 28, 71, 0.06)',
+            'card': '0 10px 30px -5px rgba(11, 28, 71, 0.10)',
+            'gold': '0 10px 25px -5px rgba(200, 157, 76, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Icônes Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Sécurité anti-débordement horizontal sur tous les appareils (montres, mobiles, tablettes, PC) */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+    .animate-slide-up { animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Dégradé signature Bleu Nuit & Reflet Doré inspiré de l'affiche E-LYDAM */
+    .elydam-royal-gradient {
+      background: radial-gradient(circle at 85% 15%, rgba(200, 157, 76, 0.22), transparent 45%),
+                  linear-gradient(135deg, #071230 0%, #0B1C47 55%, #132A63 100%);
+    }
+
+    /* Adaptation ultra-compacte automatique pour montres connectées et mini-écrans (< 320px) */
+    @media (max-width: 319px) {
+      .watch-compact-hide { display: none !important; }
+      .watch-header-inner { height: auto !important; padding-top: 0.5rem; padding-bottom: 0.5rem; flex-wrap: wrap; }
+      .watch-hero-title { font-size: 1.45rem !important; line-height: 1.15 !important; }
+      .watch-grid-1 { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
+      .watch-btn-full { width: 100% !important; justify-content: center !important; }
+      .watch-text-xs { font-size: 0.7rem !important; }
+    }
+  </style>
+</head>
+<body class="bg-brand-bg text-brand-dark font-sans antialiased selection:bg-brand-accent selection:text-white overflow-x-hidden">
+  <!-- Bandeau indicateur du Mode Administrateur (visible uniquement après déverrouillage PIN) -->
+  <div id="adminStatusBanner" class="hidden bg-brand-accent text-brand-dark text-xs font-bold border-b border-brand-dark/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shield-check" class="w-4 h-4 text-brand-dark shrink-0"></i>
+        <span>Mode Administrateur actif — Vous pouvez ajouter, modifier ou supprimer vos articles</span>
+      </div>
+      <button
+        type="button"
+        onclick="exitAdminMode()"
+        class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-brand-dark text-white hover:bg-brand-royal text-[11px] font-bold transition-colors"
+      >
+        <i data-lucide="log-out" class="w-3 h-3 text-brand-accent"></i>
+        <span>Quitter le mode Admin</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bandeau supérieur d'informations E-LYDAM -->
+  <div class="bg-brand-dark text-white text-xs border-b border-brand-accent/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 sm:gap-4">
+        <span class="inline-flex items-center gap-1.5 text-amber-200 font-medium">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-accent"></i>
+          <span id="topBarLocation">Lomé - Togo 2000</span>
+        </span>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-amber-200/90 font-medium">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-accent"></i>
+          <span id="topBarHours">Ouvert 24h/24 • Du lundi au dimanche (7j/7)</span>
+        </span>
+        <span class="hidden lg:inline text-white/30">|</span>
+        <span id="topBarSlogan" class="hidden lg:inline-flex items-center gap-1.5 text-amber-100/90 italic">
+          « Elle s'habille, elle brille »
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a
+          id="topBarWhatsappLink"
+          href="https://wa.me/22891818119"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-1.5 font-bold text-amber-300 hover:text-white transition-colors"
+        >
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-brand-accent"></i>
+          <span id="topBarPhoneText">91 81 81 19</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. BARRE DE NAVIGATION (HEADER STICKY ADAPTATIF)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-brand-surface/95 backdrop-blur-md border-b border-brand-accent/20 shadow-soft">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="watch-header-inner flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-3">
+
+        <!-- Logo / Nom de la boutique E-LYDAM -->
+        <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2 sm:gap-2.5 shrink-0 group min-w-0">
+          <div id="shopLogoInitial" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-brand-dark border border-brand-accent/50 text-brand-accent flex items-center justify-center font-display font-extrabold text-base sm:text-xl tracking-tight group-hover:bg-brand-accent group-hover:text-brand-dark transition-colors shadow-sm shrink-0">
+            E
+          </div>
+          <div class="min-w-0">
+            <span id="shopHeaderName" class="font-display font-extrabold text-base sm:text-xl tracking-wide text-brand-dark block leading-none truncate">
+              E-LYDAM
+            </span>
+            <span id="shopHeaderSlogan" class="text-[10px] uppercase tracking-widest text-brand-accent font-bold hidden sm:block mt-1">
+              Elle s'habille, elle brille
+            </span>
+          </div>
+        </a>
+
+        <!-- Liens Catégories (Desktop) -->
+        <nav id="desktopNavCategories" class="hidden lg:flex items-center gap-1" aria-label="Catégories principales">
+          <!-- Généré dynamiquement selon les catégories disponibles -->
+        </nav>
+
+        <!-- Barre de recherche instantanée (Desktop & Tablette) -->
+        <div class="hidden md:flex flex-1 max-w-xs lg:max-w-sm relative">
+          <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="search"
+            id="desktopSearchInput"
+            oninput="handleSearchInput(this.value, true)"
+            placeholder="Rechercher robe, parfum, sac..."
+            aria-label="Rechercher un article"
+            class="w-full pl-10 pr-8 py-2 text-sm bg-brand-bg/90 border border-brand-accent/25 focus:border-brand-accent focus:bg-white rounded-xl outline-none transition-all"
+          />
+          <button
+            type="button"
+            id="desktopSearchClearBtn"
+            onclick="clearSearchInput()"
+            aria-label="Effacer la recherche"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gray-200 hover:bg-gray-300 text-brand-dark flex items-center justify-center text-xs font-bold transition-colors"
+          >
+            ×
+          </button>
+        </div>
+
+        <!-- Actions droite : Ma Boutique (Admin uniquement), Devise, Favoris, Panier -->
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+          <!-- Bouton Espace Vendeur / Réglages Boutique (Masqué en mode Client) -->
+          <button
+            id="headerShopSettingsBtn"
+            onclick="openShopSettingsModal()"
+            title="Paramètres de ma boutique E-LYDAM"
+            class="hidden items-center gap-1.5 px-2 sm:px-2.5 py-2 rounded-xl border border-brand-accent/40 bg-brand-goldLight/60 hover:bg-brand-goldLight text-xs font-bold text-brand-dark transition-colors"
+          >
+            <i data-lucide="store" class="w-4 h-4 text-brand-accent"></i>
+            <span class="hidden xl:inline">Ma Boutique</span>
+          </button>
+
+          <!-- Sélecteur de devise FCFA / € -->
+          <button
+            id="currencyToggleBtn"
+            onclick="toggleCurrency()"
+            title="Changer la devise d'affichage (FCFA / EUR)"
+            class="px-2 sm:px-2.5 py-2 rounded-xl border border-gray-200 bg-white hover:bg-brand-bg text-[11px] sm:text-xs font-bold text-brand-dark transition-colors"
+          >
+            FCFA
+          </button>
+
+          <!-- Bouton Favoris -->
+          <button
+            onclick="toggleFavoritesFilter()"
+            id="headerFavBtn"
+            aria-label="Afficher mes favoris"
+            title="Mes articles favoris"
+            class="relative p-2 sm:p-2.5 rounded-xl border border-gray-200 bg-white hover:bg-brand-bg text-brand-dark transition-colors"
+          >
+            <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            <span id="favCountBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] sm:min-w-[20px] h-4 sm:h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] sm:text-[11px] font-bold flex items-center justify-center">
+              0
+            </span>
+          </button>
+
+          <!-- Bouton Panier -->
+          <button
+            onclick="openCartDrawer()"
+            aria-label="Ouvrir le panier"
+            class="relative inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-brand-dark hover:bg-brand-royal text-white font-semibold text-xs sm:text-sm transition-all shadow-sm active:scale-95 border border-brand-accent/30"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5 text-brand-accent"></i>
+            <span class="hidden sm:inline">Panier</span>
+            <span id="cartCountBadge" class="min-w-[18px] sm:min-w-[20px] h-4 sm:h-5 px-1 sm:px-1.5 rounded-full bg-brand-accent text-brand-dark text-[11px] sm:text-xs font-extrabold flex items-center justify-center">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de recherche Mobile & Montre connectée (visible sous 768px) -->
+      <div class="pb-2.5 md:hidden">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="search"
+            id="mobileSearchInput"
+            oninput="handleSearchInput(this.value, true)"
+            placeholder="Rechercher robe, parfum, sac..."
+            aria-label="Rechercher un article sur mobile"
+            class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-brand-bg border border-brand-accent/25 focus:border-brand-accent focus:bg-white rounded-xl outline-none transition-all"
+          />
+          <button
+            type="button"
+            id="mobileSearchClearBtn"
+            onclick="clearSearchInput()"
+            aria-label="Effacer la recherche"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gray-200 hover:bg-gray-300 text-brand-dark flex items-center justify-center text-xs font-bold transition-colors"
+          >
+            ×
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. SECTION HÉRO (THÈME BLEU NUIT & DORÉ E-LYDAM)
+         ===================================================================== -->
+    <section class="relative overflow-hidden elydam-royal-gradient text-white border-b border-brand-accent/30">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+
+          <!-- Colonne Gauche : Identité E-LYDAM & Promesse de valeur -->
+          <div class="lg:col-span-7 space-y-4 sm:space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-brand-accent/40 text-amber-200 text-[10px] sm:text-xs font-bold tracking-wider uppercase">
+              <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse shrink-0"></span>
+              <span>Vêtements • Parfums • Sacs & Bijoux</span>
+            </div>
+
+            <div>
+              <p class="text-brand-accent font-display font-bold tracking-[0.18em] sm:tracking-[0.22em] text-[11px] sm:text-sm uppercase mb-1.5 sm:mb-2">
+                E-LYDAM — LOMÉ • TOGO 2000
+              </p>
+              <h1 class="watch-hero-title font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] tracking-tight text-white leading-[1.12]">
+                Elle s'habille, <br class="hidden sm:inline" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-brand-accent to-amber-300">
+                  elle brille.
+                </span>
+              </h1>
+            </div>
+
+            <p class="text-sm sm:text-lg text-blue-100/85 max-w-xl leading-relaxed">
+              Découvrez nos collections de prêt-à-porter féminin, parfums raffinés, sacs à main et bijoux sélectionnés avec soin. Commandez en quelques clics et recevez votre commande rapidement à Lomé.
+            </p>
+
+            <!-- Boutons CTA -->
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+              <a
+                href="#catalogue"
+                class="watch-btn-full inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-brand-dark font-extrabold text-xs sm:text-base shadow-gold transition-all active:scale-95"
+              >
+                <span>Découvrir le catalogue</span>
+                <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              </a>
+              <a
+                id="heroWhatsappBtn"
+                href="https://wa.me/22891818119?text=Bonjour%20E-LYDAM%20!%20Je%20souhaite%20avoir%20des%20renseignements%20sur%20vos%20articles."
+                target="_blank"
+                rel="noopener"
+                class="watch-btn-full inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-brand-accent/40 font-semibold text-xs sm:text-base transition-colors"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4 text-brand-accent shrink-0"></i>
+                <span>WhatsApp : 91 81 81 19</span>
+              </a>
+            </div>
+
+            <!-- Points de réassurance -->
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-blue-100/80 font-medium">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-brand-accent"></i>
+                Basé à Lomé - Togo 2000
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="truck" class="w-4 h-4 text-brand-accent"></i>
+                Livraison express partout à Lomé
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-brand-accent"></i>
+                Paiement à la livraison / Mobile Money
+              </span>
+            </div>
+          </div>
+
+          <!-- Colonne Droite : Mise en avant d'un article phare (dynamique) -->
+          <div class="lg:col-span-5" id="heroFeaturedContainer">
+            <!-- Injecté dynamiquement par renderHeroFeatured() -->
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. CATALOGUE D'ARTICLES (FILTRES, RECHERCHE DIRECTE, TRI & GRILLE)
+         ===================================================================== -->
+    <section id="catalogue" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-10 sm:py-16">
+      
+      <!-- En-tête de section & Contrôles de tri / gestion -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Collections E-LYDAM</span>
+          <h2 class="font-display font-extrabold text-xl sm:text-3xl text-brand-dark tracking-tight mt-0.5">
+            Notre Catalogue
+          </h2>
+          <p id="resultsCounter" class="text-xs sm:text-sm text-brand-muted mt-1">
+            Affichage de tous les articles disponibles
+          </p>
+        </div>
+
+        <!-- Barre d'actions Catalogue : Ajouter (Admin uniquement), Favoris, Tri -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Bouton rapide Ajouter un produit (Masqué en mode Client) -->
+          <button
+            id="catalogAddProductBtn"
+            onclick="openProductEditorModal()"
+            class="hidden items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-brand-dark text-xs sm:text-sm font-extrabold shadow-sm transition-all active:scale-95"
+          >
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Ajouter un produit</span>
+          </button>
+
+          <!-- Bouton filtre Favoris uniquement -->
+          <button
+            id="pillFavFilter"
+            onclick="toggleFavoritesFilter()"
+            class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs sm:text-sm font-semibold text-brand-dark transition-all"
+          >
+            <i data-lucide="heart" class="w-4 h-4 text-rose-500"></i>
+            <span>Favoris</span>
+          </button>
+
+          <!-- Sélecteur de tri -->
+          <div class="relative">
+            <label for="sortSelect" class="sr-only">Trier par</label>
+            <select
+              id="sortSelect"
+              onchange="handleSortChange(this.value)"
+              class="appearance-none pl-3 pr-8 py-2 rounded-xl border border-gray-200 bg-white hover:border-brand-accent text-xs sm:text-sm font-semibold text-brand-dark outline-none focus:border-brand-accent cursor-pointer"
+            >
+              <option value="featured">Tri : Pertinence</option>
+              <option value="newest">Tri : Nouveautés</option>
+              <option value="price-asc">Prix : Croissant</option>
+              <option value="price-desc">Prix : Décroissant</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-muted absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barre de recherche dédiée dans le catalogue (toujours accessible et synchronisée) -->
+      <div class="mb-5">
+        <div class="relative max-w-xl">
+          <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="search"
+            id="catalogSearchInput"
+            oninput="handleSearchInput(this.value, false)"
+            placeholder="Filtrer par nom, catégorie, couleur, senteur ou taille..."
+            aria-label="Filtrer le catalogue par mot-clé"
+            class="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm bg-white border border-brand-accent/30 focus:border-brand-accent rounded-xl shadow-soft outline-none transition-all"
+          />
+          <button
+            type="button"
+            id="catalogSearchClearBtn"
+            onclick="clearSearchInput()"
+            aria-label="Effacer le filtre de recherche"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gray-200 hover:bg-gray-300 text-brand-dark flex items-center justify-center text-xs font-bold transition-colors"
+          >
+            ×
+          </button>
+        </div>
+      </div>
+
+      <!-- Onglets / Pills de catégories (générés dynamiquement) -->
+      <div id="categoryPillsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6 border-b border-brand-accent/20" role="tablist" aria-label="Filtrer par catégorie">
+        <!-- Injecté dynamiquement -->
+      </div>
+
+      <!-- Grille des produits adaptative (1 col montre <320px, 2 cols mobile, 3 cols tablette, 4 cols PC) -->
+      <div id="productsGrid" class="watch-grid-1 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+        <!-- Injecté dynamiquement via JavaScript -->
+      </div>
+
+      <!-- État vide (aucun résultat de recherche) -->
+      <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-brand-accent/20 shadow-soft">
+        <div class="w-14 h-14 rounded-2xl bg-brand-goldLight text-brand-dark flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="search-x" class="w-7 h-7 text-brand-accent"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg text-brand-dark">Aucun article trouvé</h3>
+        <p class="text-sm text-brand-muted max-w-md mx-auto mt-1">
+          Aucun produit ne correspond à votre recherche ou filtre actuel. Essayez d'autres mots-clés.
+        </p>
+        <button
+          onclick="resetAllFilters()"
+          class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-dark text-white text-sm font-semibold hover:bg-brand-royal transition-colors"
+        >
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          Réinitialiser les filtres
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. SECTION CONFIANCE & CONTACT DIRECT (E-LYDAM)
+         ===================================================================== -->
+    <section id="confiance" class="bg-white border-t border-brand-accent/20 py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Grille des 4 engagements -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+          <div class="p-6 rounded-2xl bg-brand-bg border border-brand-accent/20">
+            <div class="w-11 h-11 rounded-xl bg-brand-dark text-brand-accent flex items-center justify-center mb-4 shadow-sm">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-brand-dark">Élégance & Qualité</h3>
+            <p class="text-sm text-brand-muted mt-1.5 leading-relaxed">
+              Vêtements tendance, parfums authentiques, sacs et bijoux sélectionnés pour vous sublimer.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-brand-bg border border-brand-accent/20">
+            <div class="w-11 h-11 rounded-xl bg-brand-dark text-brand-accent flex items-center justify-center mb-4 shadow-sm">
+              <i data-lucide="truck" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-brand-dark">Livraison Rapide à Lomé</h3>
+            <p class="text-sm text-brand-muted mt-1.5 leading-relaxed">
+              Expédition le jour même depuis Togo 2000 vers tous les quartiers du Grand Lomé.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-brand-bg border border-brand-accent/20">
+            <div class="w-11 h-11 rounded-xl bg-brand-dark text-brand-accent flex items-center justify-center mb-4 shadow-sm">
+              <i data-lucide="wallet" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-brand-dark">Paiement Flexible</h3>
+            <p class="text-sm text-brand-muted mt-1.5 leading-relaxed">
+              Réglez en espèces à la réception de votre colis ou via TMoney & Flooz en toute sécurité.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-brand-bg border border-brand-accent/20">
+            <div class="w-11 h-11 rounded-xl bg-brand-dark text-brand-accent flex items-center justify-center mb-4 shadow-sm">
+              <i data-lucide="headphones" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-brand-dark">Conseil Direct 91 81 81 19</h3>
+            <p class="text-sm text-brand-muted mt-1.5 leading-relaxed">
+              Une question sur une taille, une senteur ou une disponibilité ? Écrivez-nous directement.
+            </p>
+          </div>
+        </div>
+
+        <!-- Carte Bannière Contact Direct E-LYDAM -->
+        <div class="elydam-royal-gradient rounded-3xl p-7 sm:p-10 lg:p-12 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-card border border-brand-accent/30">
+          <div class="space-y-3 max-w-xl">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-accent">
+              E-LYDAM • Service Client & Commandes
+            </span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
+              Besoin d'un conseil ou d'une commande express ?
+            </h3>
+            <p class="text-sm sm:text-base text-blue-100/85 leading-relaxed">
+              Retrouvez-nous à <strong id="contactLocationHighlight" class="text-white">Lomé - Togo 2000</strong> ou contactez-nous directement sur WhatsApp <strong id="contactHoursHighlight" class="text-white">24h/24, du lundi au dimanche (7j/7)</strong>.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+            <a
+              id="contactWhatsappBtn"
+              href="https://wa.me/22891818119?text=Bonjour%20E-LYDAM%20!%20Je%20viens%20de%20votre%20catalogue%20en%20ligne."
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-brand-dark font-extrabold text-sm transition-all shadow-gold"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>WhatsApp : 91 81 81 19</span>
+            </a>
+
+            <a
+              id="contactPhoneBtn"
+              href="tel:+22891818119"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-brand-accent/40 font-semibold text-sm transition-colors"
+            >
+              <i data-lucide="phone" class="w-4 h-4 text-brand-accent"></i>
+              <span>Appeler le 91 81 81 19</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. PIED DE PAGE (FOOTER E-LYDAM)
+       ===================================================================== -->
+  <footer class="bg-brand-dark text-blue-100/80 border-t border-brand-accent/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+
+        <!-- Colonne 1 : À propos E-LYDAM -->
+        <div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-brand-accent text-brand-dark flex items-center justify-center font-display font-extrabold text-base">
+              E
+            </div>
+            <span id="footerShopName" class="font-display font-extrabold text-lg text-white tracking-wide">
+              E-LYDAM
+            </span>
+          </div>
+          <p id="footerSloganText" class="text-xs font-bold uppercase tracking-widest text-brand-accent mt-2">
+            « Elle s'habille, elle brille »
+          </p>
+          <p class="text-sm text-blue-100/75 mt-3 max-w-xs leading-relaxed">
+            Votre boutique de référence pour les vêtements féminins, parfums de prestige, sacs et accessoires à Lomé.
+          </p>
+        </div>
+
+        <!-- Colonne 2 : Catégories -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-3">
+            Nos Univers
+          </h4>
+          <ul id="footerCategoriesList" class="space-y-2 text-sm">
+            <li><a href="#catalogue" onclick="setCategory('Vêtements')" class="hover:text-brand-accent transition-colors">Vêtements & Robes</a></li>
+            <li><a href="#catalogue" onclick="setCategory('Parfums')" class="hover:text-brand-accent transition-colors">Parfums & Senteurs</a></li>
+            <li><a href="#catalogue" onclick="setCategory('Sacs & Maroquinerie')" class="hover:text-brand-accent transition-colors">Sacs & Maroquinerie</a></li>
+            <li><a href="#catalogue" onclick="setCategory('Bijoux & Accessoires')" class="hover:text-brand-accent transition-colors">Bijoux & Accessoires</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonne 3 : Coordonnées -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-3">
+            Coordonnées
+          </h4>
+          <ul class="space-y-2.5 text-sm">
+            <li class="flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-brand-accent shrink-0"></i>
+              <span id="footerLocationText">Lomé - Togo 2000</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-brand-accent shrink-0"></i>
+              <span id="footerPhoneText">+228 91 81 81 19</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-brand-accent shrink-0"></i>
+              <span id="footerHoursText">Ouvert 24h/24 • Du lundi au dimanche (7j/7)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/60">
+        <p>© <span id="currentYear"></span> <span id="footerCopyrightName">E-LYDAM</span> — Elle s'habille, elle brille. Tous droits réservés.</p>
+        <div class="flex items-center gap-4">
+          <span>Lomé - Togo 2000 • Commande directe WhatsApp</span>
+          <button
+            type="button"
+            onclick="handleAdminAccessClick()"
+            title="Accès réservé au propriétaire de la boutique"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-blue-200/75 hover:text-brand-accent border border-white/10 transition-colors"
+          >
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span id="footerAdminLabel">Espace Vendeur</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       4. FENÊTRE MODALE DÉTAIL PRODUIT
+       ===================================================================== -->
+  <div
+    id="productModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-brand-dark/70 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center animate-fade-in"
+    onclick="if(event.target === this) closeProductModal()"
+  >
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-brand-accent/30 animate-slide-up relative my-auto">
+
+      <!-- Bouton Fermer -->
+      <button
+        onclick="closeProductModal()"
+        aria-label="Fermer la fenêtre produit"
+        class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-brand-bg text-brand-dark shadow-md flex items-center justify-center transition-transform active:scale-90 border border-gray-200"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Image Produit -->
+        <div class="relative bg-brand-bg aspect-square md:aspect-auto md:h-full min-h-[280px]">
+          <img
+            id="modalImage"
+            src=""
+            alt=""
+            class="w-full h-full object-cover"
+          />
+          <div id="modalBadgeContainer" class="absolute top-4 left-4 flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Détails & Actions -->
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div>
+            <span id="modalCategory" class="text-xs font-bold uppercase tracking-wider text-brand-accent"></span>
+            <h2 id="modalTitle" class="font-display font-extrabold text-xl sm:text-2xl text-brand-dark mt-1"></h2>
+
+            <!-- Prix -->
+            <div class="flex items-baseline gap-2.5 mt-3">
+              <span id="modalPrice" class="font-display font-extrabold text-2xl text-brand-dark"></span>
+              <span id="modalOldPrice" class="text-sm text-gray-400 line-through hidden"></span>
+            </div>
+
+            <!-- Disponibilité -->
+            <div id="modalAvailability" class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold"></div>
+
+            <!-- Description -->
+            <p id="modalDescription" class="text-sm text-brand-muted leading-relaxed mt-4"></p>
+
+            <!-- Caractéristiques -->
+            <ul id="modalSpecs" class="mt-4 space-y-1.5 text-xs text-brand-dark"></ul>
+
+            <!-- Sélecteur de variante (Taille / Senteur / Coloris) -->
+            <div id="modalVariantsWrapper" class="mt-5">
+              <label id="modalVariantsLabel" class="block text-xs font-bold uppercase tracking-wider text-brand-dark mb-2">
+                Choisir une option
+              </label>
+              <div id="modalVariantsContainer" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <!-- Sélecteur de quantité + Boutons Panier / WhatsApp -->
+          <div class="pt-4 border-t border-gray-100 space-y-3">
+            <div class="flex items-center gap-3">
+              <!-- Quantité -->
+              <div class="inline-flex items-center border border-gray-200 rounded-xl bg-brand-bg p-1">
+                <button
+                  type="button"
+                  onclick="updateModalQuantity(-1)"
+                  aria-label="Diminuer la quantité"
+                  class="w-8 h-8 rounded-lg hover:bg-white flex items-center justify-center text-brand-dark font-bold"
+                >
+                  -
+                </button>
+                <span id="modalQtyValue" class="w-9 text-center text-sm font-bold">1</span>
+                <button
+                  type="button"
+                  onclick="updateModalQuantity(1)"
+                  aria-label="Augmenter la quantité"
+                  class="w-8 h-8 rounded-lg hover:bg-white flex items-center justify-center text-brand-dark font-bold"
+                >
+                  +
+                </button>
+              </div>
+
+              <!-- Ajouter au panier -->
+              <button
+                id="modalAddToCartBtn"
+                onclick="addModalProductToCart()"
+                class="flex-1 py-3 px-5 rounded-xl bg-brand-dark hover:bg-brand-royal text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm"
+              >
+                <i data-lucide="shopping-bag" class="w-4 h-4 text-brand-accent"></i>
+                <span>Ajouter au panier</span>
+              </button>
+            </div>
+
+            <!-- Action directe WhatsApp pour cet article -->
+            <button
+              id="modalDirectWhatsappBtn"
+              onclick="orderSingleProductWhatsApp()"
+              class="w-full py-2.5 px-4 rounded-xl border border-brand-accent/50 bg-brand-goldLight/60 hover:bg-brand-goldLight text-brand-dark font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4 text-brand-accent"></i>
+              <span>Commander cet article sur WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       5. TIROIR PANIER LÉGER & GÉNÉRATEUR DE COMMANDE (DRAWER)
+       ===================================================================== -->
+  <div
+    id="cartDrawerOverlay"
+    class="hidden fixed inset-0 z-50 bg-brand-dark/65 backdrop-blur-xs animate-fade-in"
+    onclick="if(event.target === this) closeCartDrawer()"
+  >
+    <aside
+      aria-label="Votre panier de commande"
+      class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between z-50"
+    >
+      <!-- En-tête Panier -->
+      <div class="px-6 py-4 border-b border-brand-accent/20 flex items-center justify-between bg-brand-bg">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-accent"></i>
+          <h2 class="font-display font-extrabold text-lg text-brand-dark">Mon Panier E-LYDAM</h2>
+          <span id="drawerCartCount" class="px-2 py-0.5 rounded-full bg-brand-dark text-brand-accent text-xs font-bold">0</span>
+        </div>
+        <button
+          onclick="closeCartDrawer()"
+          aria-label="Fermer le panier"
+          class="w-9 h-9 rounded-xl hover:bg-white flex items-center justify-center text-brand-dark transition-colors"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Liste des articles du panier -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Injecté dynamiquement -->
+      </div>
+
+      <!-- Pied du panier : Infos client + Sous-total + WhatsApp / Copier -->
+      <div id="cartFooter" class="hidden border-t border-brand-accent/20 bg-brand-bg p-5 sm:p-6 space-y-4">
+        <!-- Formulaire rapide client -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="customerName" class="block text-[11px] font-bold text-brand-dark mb-1">Votre nom (optionnel)</label>
+            <input
+              type="text"
+              id="customerName"
+              placeholder="Ex: Akossiwa M."
+              class="w-full px-3 py-2 text-xs bg-white border border-gray-200 focus:border-brand-accent rounded-xl outline-none"
+            />
+          </div>
+          <div>
+            <label for="customerZone" class="block text-[11px] font-bold text-brand-dark mb-1">Quartier / Livraison</label>
+            <select
+              id="customerZone"
+              class="w-full px-3 py-2 text-xs bg-white border border-gray-200 focus:border-brand-accent rounded-xl outline-none"
+            >
+              <option value="Retrait boutique (Lomé - Togo 2000)">Retrait boutique (Togo 2000)</option>
+              <option value="Lomé Centre / Tokoin / Hédzranawoé">Tokoin / Hédzranawoé / Togo 2000</option>
+              <option value="Agoè / Légbassito">Agoè / Légbassito</option>
+              <option value="Adidogomé / Totsi / Agbalépédogan">Adidogomé / Totsi</option>
+              <option value="Baguida / Avepozo">Baguida / Avepozo</option>
+              <option value="Autre ville / Expédition">Autre ville / Expédition</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Récapitulatif Sous-total -->
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-xs text-brand-muted">
+            <span>Frais de livraison</span>
+            <span>Confirmés sur WhatsApp</span>
+          </div>
+          <div class="flex items-center justify-between text-base font-display font-extrabold text-brand-dark">
+            <span>Sous-total estimé</span>
+            <span id="cartSubtotal" class="text-brand-dark">0 FCFA</span>
+          </div>
+        </div>
+
+        <!-- Boutons d'envoi de commande -->
+        <div class="space-y-2">
+          <button
+            onclick="checkoutViaWhatsApp()"
+            class="w-full py-3.5 px-4 rounded-xl bg-brand-dark hover:bg-brand-royal text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 border border-brand-accent/40"
+          >
+            <i data-lucide="send" class="w-4 h-4 text-brand-accent"></i>
+            <span>Commander sur WhatsApp (91 81 81 19)</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              onclick="copyOrderSummary()"
+              class="py-2.5 px-3 rounded-xl bg-white hover:bg-brand-goldLight/50 text-brand-dark border border-gray-200 font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5 text-brand-accent"></i>
+              <span>Copier le résumé</span>
+            </button>
+            <button
+              onclick="clearCart()"
+              class="py-2.5 px-3 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-gray-200 font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Vider le panier</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       MODALE D'AJOUT / ÉDITION DE PRODUIT (ESPACE VENDEUR E-LYDAM)
+       ===================================================================== -->
+  <div
+    id="productEditorModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="editorModalTitle"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-brand-dark/70 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center animate-fade-in"
+    onclick="if(event.target === this) closeProductEditorModal()"
+  >
+    <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-brand-accent/30 animate-slide-up relative my-auto">
+      <!-- En-tête Modale Éditeur -->
+      <div class="px-6 py-4 border-b border-brand-accent/20 flex items-center justify-between bg-brand-bg">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-brand-dark text-brand-accent flex items-center justify-center">
+            <i data-lucide="package-plus" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 id="editorModalTitle" class="font-display font-extrabold text-lg text-brand-dark">
+              Ajouter un nouvel article E-LYDAM
+            </h2>
+            <p class="text-xs text-brand-muted">Saisissez les détails et la photo pour publier immédiatement dans votre catalogue</p>
+          </div>
+        </div>
+        <button
+          onclick="closeProductEditorModal()"
+          aria-label="Fermer l'éditeur"
+          class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 text-brand-dark border border-gray-200 flex items-center justify-center transition-colors"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Corps Modale : Formulaire à gauche + Aperçu en direct à droite -->
+      <form id="productEditorForm" onsubmit="saveProductFromEditor(event)" class="grid grid-cols-1 lg:grid-cols-12 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="editProductId" value="" />
+
+        <!-- Colonne Formulaire (7 cols) -->
+        <div class="lg:col-span-7 p-5 sm:p-6 space-y-4 border-b lg:border-b-0 lg:border-r border-gray-200">
+          
+          <!-- Nom du produit -->
+          <div>
+            <label for="prodNameInput" class="block text-xs font-bold text-brand-dark mb-1">
+              Nom de l'article <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="prodNameInput"
+              required
+              oninput="updateEditorLivePreview()"
+              placeholder="Ex: Robe de soirée Champagne, Parfum Élixir, Sac Cuir..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-accent text-sm outline-none"
+            />
+          </div>
+
+          <!-- Catégorie & Statut -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="prodCategorySelect" class="block text-xs font-bold text-brand-dark mb-1">
+                Catégorie <span class="text-rose-500">*</span>
+              </label>
+              <select
+                id="prodCategorySelect"
+                onchange="handleEditorCategoryChange(this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-accent text-sm bg-white outline-none"
+              >
+                <!-- Options dynamiques -->
+              </select>
+            </div>
+
+            <div id="customCategoryWrapper" class="hidden">
+              <label for="prodCustomCategoryInput" class="block text-xs font-bold text-brand-dark mb-1">
+                Nouvelle catégorie <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="prodCustomCategoryInput"
+                oninput="updateEditorLivePreview()"
+                placeholder="Ex: Chaussures, Cosmétiques..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-brand-accent bg-brand-goldLight/30 focus:border-brand-accent text-sm outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="prodStatusSelect" class="block text-xs font-bold text-brand-dark mb-1">
+                Badge / Disponibilité
+              </label>
+              <select
+                id="prodStatusSelect"
+                onchange="updateEditorLivePreview()"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-accent text-sm bg-white outline-none"
+              >
+                <option value="">En stock (Standard)</option>
+                <option value="Nouveau">Nouveau</option>
+                <option value="Promo">Promo</option>
+                <option value="Stock limité">Stock limité</option>
+                <option value="Rupture">Rupture de stock</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Prix & Ancien Prix -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="prodPriceInput" class="block text-xs font-bold text-brand-dark mb-1">
+                Prix de vente (FCFA) <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="number"
+                id="prodPriceInput"
+                required
+                min="0"
+                step="50"
+                oninput="updateEditorLivePreview()"
+                placeholder="Ex: 15000"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-accent text-sm outline-none font-bold text-brand-dark"
+              />
+              <p id="prodPriceEurHint" class="text-[11px] text-brand-muted mt-1">Soit environ 0,00 €</p>
+            </div>
+
+            <div>
+              <label for="prodOldPriceInput" class="block text-xs font-bold text-brand-dark mb-1">
+                Ancien prix barré (optionnel)
+              </label>
+              <input
+                type="number"
+                id="prodOldPriceInput"
+                min="0"
+                step="50"
+                oninput="updateEditorLivePreview()"
+                placeholder="Ex: 20000"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-accent text-sm outline-none"
+              />
+              <p class="text-[11px] text-brand-muted mt-1">Pour afficher une remise</p>
+            </div>
+          </div>
+
+          <!-- Photo du produit : Upload fichier OU Lien URL -->
+          <div class="p-3.5 rounded-2xl bg-brand-bg border border-brand-accent/25 space-y-2.5">
+            <label class="block text-xs font-bold text-brand-dark">
+              Photo de l'article (Depuis votre téléphone/PC ou lien URL)
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <label class="cursor-pointer inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-brand-dark hover:bg-brand-royal text-white text-xs font-bold shadow-sm transition-colors shrink-0">
+                <i data-lucide="camera" class="w-4 h-4 text-brand-accent"></i>
+                <span>Choisir une photo</span>
+                <input
+                  type="file"
+                  id="prodImageFileInput"
+                  accept="image/*"
+                  onchange="handleProductImageUpload(event)"
+                  class="hidden"
+                />
+              </label>
+              <input
+                type="url"
+                id="prodImageUrlInput"
+                oninput="handleProductImageUrlInput(this.value)"
+                placeholder="Ou collez le lien https://... de l'image"
+                class="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-white focus:border-brand-accent text-xs outline-none"
+              />
+            </div>
+            <p id="imageUploadStatus" class="text-[11px] text-brand-muted">
+              Sélectionnez une photo depuis votre galerie pour présenter votre article.
+            </p>
+          </div>
+
+          <!-- Variantes / Tailles / Senteurs / Couleurs -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="prodVariantsLabelInput" class="block text-xs font-bold text-brand-dark mb-1">
+                Type d'option
+              </label>
+              <input
+                type="text"
+                id="prodVariantsLabelInput"
+                value="Taille / Option"
+                placeholder="Ex: Taille, Contenance, Couleur..."
+                class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:border-brand-accent text-xs outline-none"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="prodVariantsInput" class="block text-xs font-bold text-brand-dark mb-1">
+                Options disponibles (séparées par des virgules)
+              </label>
+              <input
+                type="text"
+                id="prodVariantsInput"
+                placeholder="Ex: S, M, L, XL ou 50 ml, 100 ml ou Doré, Noir"
+                class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:border-brand-accent text-xs outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div>
+            <label for="prodDescInput" class="block text-xs font-bold text-brand-dark mb-1">
+              Description de l'article
+            </label>
+            <textarea
+              id="prodDescInput"
+              rows="2"
+              placeholder="Décrivez le tissu, la coupe, les notes olfactives ou les dimensions..."
+              class="w-full px-3.5 py-2 rounded-xl border border-gray-200 focus:border-brand-accent text-sm outline-none resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Option Mettre en avant sur le Hero -->
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-brand-goldLight/60 border border-brand-accent/35 cursor-pointer">
+            <input type="checkbox" id="prodFeaturedCheckbox" class="w-4 h-4 accent-[#0B1C47] rounded" />
+            <span class="text-xs font-semibold text-brand-dark">
+              Mettre cet article en vedette en haut de la page d'accueil
+            </span>
+          </label>
+        </div>
+
+        <!-- Colonne Aperçu en direct (5 cols) -->
+        <div class="lg:col-span-5 p-5 sm:p-6 bg-brand-bg flex flex-col justify-between">
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-3">
+              Aperçu en direct dans le catalogue
+            </span>
+
+            <!-- Carte d'aperçu -->
+            <div class="bg-white rounded-2xl border border-brand-accent/30 overflow-hidden shadow-card max-w-xs mx-auto">
+              <div class="relative aspect-[4/3] bg-gray-100 overflow-hidden">
+                <img
+                  id="previewCardImg"
+                  src="https://placehold.co/600x450/FAF8F3/0B1C47?text=E-LYDAM"
+                  alt="Aperçu produit"
+                  class="w-full h-full object-cover"
+                />
+                <div id="previewCardBadge" class="absolute top-3 left-3"></div>
+              </div>
+              <div class="p-4">
+                <span id="previewCardCat" class="text-[11px] font-bold uppercase tracking-wider text-brand-accent">
+                  Vêtements
+                </span>
+                <h4 id="previewCardName" class="font-display font-bold text-base text-brand-dark mt-1 line-clamp-2">
+                  Nom de votre article
+                </h4>
+                <div class="mt-3 pt-3 border-t border-gray-100 flex items-baseline gap-2">
+                  <span id="previewCardPrice" class="font-display font-extrabold text-lg text-brand-dark">
+                    0 FCFA
+                  </span>
+                  <span id="previewCardOldPrice" class="hidden text-xs text-gray-400 line-through"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boutons de validation -->
+          <div class="mt-6 pt-4 border-t border-brand-accent/20 flex flex-col gap-2">
+            <button
+              type="submit"
+              class="w-full py-3.5 px-5 rounded-xl bg-brand-dark hover:bg-brand-royal text-white font-bold text-sm shadow-md inline-flex items-center justify-center gap-2 transition-all active:scale-95 border border-brand-accent/40"
+            >
+              <i data-lucide="check" class="w-4 h-4 text-brand-accent"></i>
+              <span id="editorSubmitBtnText">Publier dans mon catalogue</span>
+            </button>
+            <button
+              type="button"
+              onclick="closeProductEditorModal()"
+              class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-gray-100 text-brand-muted border border-gray-200 font-semibold text-xs transition-colors"
+            >
+              Annuler
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODALE PARAMÈTRES DE MA BOUTIQUE (E-LYDAM)
+       ===================================================================== -->
+  <div
+    id="shopSettingsModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settingsModalTitle"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-brand-dark/70 backdrop-blur-sm p-4 flex items-center justify-center animate-fade-in"
+    onclick="if(event.target === this) closeShopSettingsModal()"
+  >
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-brand-accent/30 animate-slide-up p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="store" class="w-5 h-5 text-brand-accent"></i>
+          <h2 id="settingsModalTitle" class="font-display font-extrabold text-lg text-brand-dark">
+            Paramètres de la boutique
+          </h2>
+        </div>
+        <button onclick="closeShopSettingsModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveShopSettings(event)" class="space-y-4">
+        <div>
+          <label for="settingShopName" class="block text-xs font-bold text-brand-dark mb-1">Nom de l'entreprise</label>
+          <input
+            type="text"
+            id="settingShopName"
+            required
+            placeholder="E-LYDAM"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-accent text-sm outline-none font-bold text-brand-dark"
+          />
+        </div>
+
+        <div>
+          <label for="settingSlogan" class="block text-xs font-bold text-brand-dark mb-1">Slogan de la boutique</label>
+          <input
+            type="text"
+            id="settingSlogan"
+            required
+            placeholder="Elle s'habille, elle brille"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-accent text-sm outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="settingLocation" class="block text-xs font-bold text-brand-dark mb-1">Adresse / Localisation</label>
+          <input
+            type="text"
+            id="settingLocation"
+            required
+            placeholder="Lomé - Togo 2000"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-accent text-sm outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="settingHours" class="block text-xs font-bold text-brand-dark mb-1">Horaires d'ouverture</label>
+          <input
+            type="text"
+            id="settingHours"
+            required
+            placeholder="Ouvert 24h/24 • Du lundi au dimanche (7j/7)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-accent text-sm outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="settingWhatsapp" class="block text-xs font-bold text-brand-dark mb-1">Numéro WhatsApp (avec indicatif 228)</label>
+          <input
+            type="text"
+            id="settingWhatsapp"
+            required
+            placeholder="22891818119"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-accent text-sm outline-none"
+          />
+          <p class="text-[11px] text-brand-muted mt-1">Format international sans « + » (ex: 22891818119).</p>
+        </div>
+
+        <div>
+          <label for="settingAdminPin" class="block text-xs font-bold text-brand-dark mb-1">Code PIN Administrateur (4 à 12 chiffres)</label>
+          <input
+            type="password"
+            id="settingAdminPin"
+            required
+            minlength="4"
+            maxlength="12"
+            inputmode="numeric"
+            placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-brand-accent/40 bg-brand-goldLight/30 focus:border-brand-accent text-sm outline-none font-bold tracking-widest"
+          />
+          <p class="text-[11px] text-brand-muted mt-1">Ce code protège l'ajout et la modification de vos produits.</p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-brand-dark hover:bg-brand-royal text-white font-bold text-sm transition-colors border border-brand-accent/40"
+        >
+          Enregistrer les informations
+        </button>
+      </form>
+
+      <div class="pt-4 border-t border-gray-100 space-y-2">
+        <p class="text-xs font-bold text-brand-muted uppercase tracking-wider">Gestion rapide du catalogue</p>
+        <button
+          type="button"
+          onclick="openClearAllProductsConfirm(); closeShopSettingsModal();"
+          class="w-full py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition-colors"
+        >
+          Vider tout le catalogue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODALE DE CONNEXION ADMINISTRATEUR (CODE PIN)
+       ===================================================================== -->
+  <div
+    id="adminPinModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adminPinModalTitle"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-brand-dark/75 backdrop-blur-sm p-4 flex items-center justify-center animate-fade-in"
+    onclick="if(event.target === this) closeAdminPinModal()"
+  >
+    <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-brand-accent/30 animate-slide-up p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-brand-dark text-brand-accent flex items-center justify-center">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 id="adminPinModalTitle" class="font-display font-extrabold text-base text-brand-dark">
+              Accès Vendeur E-LYDAM
+            </h2>
+            <p class="text-[11px] text-brand-muted">Réservé à l'administrateur de la boutique</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeAdminPinModal()"
+          class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+        <div>
+          <label for="adminPinInput" class="block text-xs font-bold text-brand-dark mb-1.5">
+            Entrez votre code PIN administrateur
+          </label>
+          <input
+            type="password"
+            id="adminPinInput"
+            required
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="••••"
+            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-accent text-center text-xl font-display font-extrabold tracking-[0.4em] text-brand-dark outline-none"
+          />
+          <p id="adminPinErrorMsg" class="hidden text-xs font-semibold text-rose-600 mt-1.5 text-center">
+            Code PIN incorrect. Veuillez réessayer.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-brand-dark hover:bg-brand-royal text-white font-bold text-sm transition-colors shadow-sm border border-brand-accent/40"
+        >
+          Déverrouiller l'espace vendeur
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODALE DE CONFIRMATION PERSONNALISÉE (Sans alert/confirm natifs)
+       ===================================================================== -->
+  <div
+    id="confirmDialogModal"
+    role="dialog"
+    aria-modal="true"
+    class="hidden fixed inset-0 z-50 bg-brand-dark/70 backdrop-blur-sm p-4 flex items-center justify-center animate-fade-in"
+    onclick="if(event.target === this) closeConfirmDialog()"
+  >
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-brand-accent/30 animate-slide-up space-y-4">
+      <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 id="confirmDialogTitle" class="font-display font-extrabold text-lg text-brand-dark">Confirmer l'action</h3>
+        <p id="confirmDialogText" class="text-sm text-brand-muted mt-1 leading-relaxed"></p>
+      </div>
+      <div class="flex items-center gap-2 pt-2">
+        <button
+          type="button"
+          onclick="closeConfirmDialog()"
+          class="flex-1 py-2.5 px-4 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-bold text-brand-dark transition-colors"
+        >
+          Annuler
+        </button>
+        <button
+          type="button"
+          id="confirmDialogActionBtn"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors"
+        >
+          Confirmer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       NOTIFICATION TOAST FLOTTANTE (Feedback non-intrusif)
+       ===================================================================== -->
+  <div
+    id="toastNotification"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-2xl bg-brand-dark text-white border border-brand-accent/50 text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2.5 animate-slide-up"
+  >
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-accent shrink-0"></i>
+    <span id="toastMessage">Action effectuée</span>
+  </div>
+
+  <!-- =====================================================================
+       LOGIQUE JAVASCRIPT MODULAIRE, MODE CLIENT/ADMIN & SYNC CLOUD
+       ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /**
+     * =========================================================================
+     * 1. CONFIGURATION DE LA BOUTIQUE E-LYDAM & INITIALISATION CLOUD
+     * =========================================================================
+     */
+    const DEFAULT_SHOP_CONFIG = {
+      name: "E-LYDAM",
+      slogan: "Elle s'habille, elle brille",
+      location: "Lomé - Togo 2000",
+      hours: "Ouvert 24h/24 • Du lundi au dimanche (7j/7)",
+      whatsappNumber: "22891818119",
+      adminPin: "17052009",
+      featuredProductId: 0,
+      exchangeRateEur: 655.957,
+      currency: "FCFA"
+    };
+
+    const savedShopConfig = JSON.parse(localStorage.getItem("elydam_shop_config") || "{}");
+    // Correction automatique si l'ancien numéro erroné était encore en cache local
+    if (savedShopConfig.whatsappNumber === "22891818191") {
+      savedShopConfig.whatsappNumber = "22891818119";
+    }
+    // Mise à jour automatique de l'ancien code PIN par défaut vers le nouveau code PIN
+    if (!savedShopConfig.adminPin || savedShopConfig.adminPin === "8191") {
+      savedShopConfig.adminPin = "17052009";
+    }
+    localStorage.setItem("elydam_shop_config", JSON.stringify(savedShopConfig));
+
+    const SHOP_CONFIG = {
+      ...DEFAULT_SHOP_CONFIG,
+      ...savedShopConfig
+    };
+
+    let PRODUCTS = [];
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "e-lydam-store";
+
+    // Configuration Firebase officielle du projet E-LYDAM
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDgEpPCW9VCwt3uqXBugGq57_NYPygkYWg",
+      authDomain: "e-lydam.firebaseapp.com",
+      projectId: "e-lydam",
+      storageBucket: "e-lydam.firebasestorage.app",
+      messagingSenderId: "396994324944",
+      appId: "1:396994324944:web:4696f74b3df9988fb7f1d5",
+      measurementId: "G-XQ7L6RCNM7"
+    };
+
+    /**
+     * État global de l'application (Mode Client pur par défaut : isAdmin = false)
+     */
+    const state = {
+      isAdmin: sessionStorage.getItem("elydam_is_admin") === "true",
+      selectedCategory: "Tout",
+      searchQuery: "",
+      sortBy: "featured",
+      onlyFavorites: false,
+      currency: localStorage.getItem("elydam_currency") || "FCFA",
+      favorites: JSON.parse(localStorage.getItem("elydam_favorites") || "[]"),
+      cart: JSON.parse(localStorage.getItem("elydam_cart") || "[]"),
+      featuredProductId: Number(SHOP_CONFIG.featuredProductId) || 0,
+      modalProductId: null,
+      modalSelectedVariant: "",
+      modalQuantity: 1,
+      editorUploadedImageData: ""
+    };
+
+    /**
+     * =========================================================================
+     * 2. SYNCHRONISATION TEMPS RÉEL (FIRESTORE + FALLBACK LOCAL)
+     * =========================================================================
+     */
+    async function initCloudSync() {
+      // Chargement immédiat depuis le cache local pour un affichage instantané
+      try {
+        const cachedProducts = JSON.parse(localStorage.getItem("elydam_custom_products") || "[]");
+        if (Array.isArray(cachedProducts)) {
+          PRODUCTS = cachedProducts.filter((p) => !p.isDemo);
+        }
+      } catch (e) {
+        PRODUCTS = [];
+      }
+
+      const firebaseConfig =
+        typeof __firebase_config !== "undefined" && __firebase_config
+          ? JSON.parse(__firebase_config)
+          : CUSTOM_FIREBASE_CONFIG;
+
+      if (!firebaseConfig || !firebaseConfig.apiKey) {
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // Authentification obligatoire avant toute requête Firestore (Règle 3)
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+
+        // Écoute temps réel des paramètres de la boutique (/artifacts/{appId}/public/data/elydam_settings/main)
+        const settingsDocRef = doc(db, "artifacts", appId, "public", "data", "elydam_settings", "main");
+        onSnapshot(
+          settingsDocRef,
+          (snap) => {
+            if (snap.exists()) {
+              const remoteSettings = snap.data();
+              Object.assign(SHOP_CONFIG, remoteSettings);
+              state.featuredProductId = Number(remoteSettings.featuredProductId) || 0;
+              localStorage.setItem("elydam_shop_config", JSON.stringify(SHOP_CONFIG));
+              applyShopBranding();
+              renderHeroFeatured();
+            }
+          },
+          (err) => {
+            console.warn("Synchronisation paramètres en attente :", err.message);
+          }
+        );
+
+        // Écoute temps réel du catalogue produits (/artifacts/{appId}/public/data/elydam_products)
+        const productsColRef = collection(db, "artifacts", appId, "public", "data", "elydam_products");
+        onSnapshot(
+          productsColRef,
+          (snapshot) => {
+            const remoteProducts = [];
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (data && !data.isDemo) {
+                remoteProducts.push({
+                  ...data,
+                  id: Number(data.id) || Number(docSnap.id)
+                });
+              }
+            });
+
+            // Tri du plus récent au plus ancien en mémoire (Règle 2)
+            remoteProducts.sort((a, b) => b.id - a.id);
+            PRODUCTS = remoteProducts;
+            localStorage.setItem("elydam_custom_products", JSON.stringify(PRODUCTS));
+
+            renderCategoryNavigation();
+            renderHeroFeatured();
+            renderProducts();
+            renderCart();
+          },
+          (err) => {
+            console.warn("Synchronisation catalogue en attente :", err.message);
+          }
+        );
+      } catch (error) {
+        console.warn("Mode hors-ligne actif :", error.message);
+      }
+    }
+
+    async function persistProductToCloud(product) {
+      localStorage.setItem("elydam_custom_products", JSON.stringify(PRODUCTS));
+      if (!db || !currentUser) return;
+      try {
+        const docRef = doc(db, "artifacts", appId, "public", "data", "elydam_products", String(product.id));
+        await setDoc(docRef, product);
+      } catch (err) {
+        console.warn("Erreur sauvegarde produit en ligne :", err.message);
+      }
+    }
+
+    async function deleteProductFromCloud(productId) {
+      localStorage.setItem("elydam_custom_products", JSON.stringify(PRODUCTS));
+      if (!db || !currentUser) return;
+      try {
+        const docRef = doc(db, "artifacts", appId, "public", "data", "elydam_products", String(productId));
+        await deleteDoc(docRef);
+      } catch (err) {
+        console.warn("Erreur suppression produit en ligne :", err.message);
+      }
+    }
+
+    async function persistShopSettingsToCloud() {
+      SHOP_CONFIG.featuredProductId = state.featuredProductId;
+      localStorage.setItem("elydam_shop_config", JSON.stringify(SHOP_CONFIG));
+      if (!db || !currentUser) return;
+      try {
+        const settingsDocRef = doc(db, "artifacts", appId, "public", "data", "elydam_settings", "main");
+        await setDoc(settingsDocRef, {
+          name: SHOP_CONFIG.name,
+          slogan: SHOP_CONFIG.slogan,
+          location: SHOP_CONFIG.location,
+          hours: SHOP_CONFIG.hours,
+          whatsappNumber: SHOP_CONFIG.whatsappNumber,
+          adminPin: SHOP_CONFIG.adminPin,
+          featuredProductId: state.featuredProductId
+        });
+      } catch (err) {
+        console.warn("Erreur sauvegarde paramètres en ligne :", err.message);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 3. GESTION DU MODE CLIENT vs MODE ADMINISTRATEUR (CODE PIN)
+     * =========================================================================
+     */
+    function applyRoleUI() {
+      const adminBanner = document.getElementById("adminStatusBanner");
+      const headerSettingsBtn = document.getElementById("headerShopSettingsBtn");
+      const catalogAddBtn = document.getElementById("catalogAddProductBtn");
+      const footerAdminLabel = document.getElementById("footerAdminLabel");
+
+      if (state.isAdmin) {
+        if (adminBanner) adminBanner.classList.remove("hidden");
+        if (headerSettingsBtn) {
+          headerSettingsBtn.classList.remove("hidden");
+          headerSettingsBtn.classList.add("inline-flex");
+        }
+        if (catalogAddBtn) {
+          catalogAddBtn.classList.remove("hidden");
+          catalogAddBtn.classList.add("inline-flex");
+        }
+        if (footerAdminLabel) footerAdminLabel.textContent = "Admin actif";
+      } else {
+        if (adminBanner) adminBanner.classList.add("hidden");
+        if (headerSettingsBtn) {
+          headerSettingsBtn.classList.add("hidden");
+          headerSettingsBtn.classList.remove("inline-flex");
+        }
+        if (catalogAddBtn) {
+          catalogAddBtn.classList.add("hidden");
+          catalogAddBtn.classList.remove("inline-flex");
+        }
+        if (footerAdminLabel) footerAdminLabel.textContent = "Espace Vendeur";
+      }
+
+      renderHeroFeatured();
+      renderProducts();
+      lucide.createIcons();
+    }
+
+    function handleAdminAccessClick() {
+      if (state.isAdmin) {
+        openShopSettingsModal();
+        return;
+      }
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminPinErrorMsg").classList.add("hidden");
+      document.getElementById("adminPinModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+      lucide.createIcons();
+    }
+
+    function closeAdminPinModal() {
+      document.getElementById("adminPinModal").classList.add("hidden");
+    }
+
+    function verifyAdminPin(event) {
+      event.preventDefault();
+      const enteredPin = document.getElementById("adminPinInput").value.trim();
+      const validPin = String(SHOP_CONFIG.adminPin || "17052009");
+
+      if (enteredPin === validPin) {
+        state.isAdmin = true;
+        sessionStorage.setItem("elydam_is_admin", "true");
+        closeAdminPinModal();
+        applyRoleUI();
+        showToast("Mode Administrateur déverrouillé !");
+      } else {
+        const errEl = document.getElementById("adminPinErrorMsg");
+        errEl.classList.remove("hidden");
+        document.getElementById("adminPinInput").value = "";
+        document.getElementById("adminPinInput").focus();
+      }
+    }
+
+    function exitAdminMode() {
+      state.isAdmin = false;
+      sessionStorage.removeItem("elydam_is_admin");
+      closeProductEditorModal();
+      closeShopSettingsModal();
+      applyRoleUI();
+      showToast("Retour à l'affichage Client");
+    }
+
+    /**
+     * =========================================================================
+     * 4. UTILITAIRES DE FORMATAGE, NORMALISATION & PERSISTANCE CLIENT
+     * =========================================================================
+     */
+    function normalizeText(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function formatPrice(amountFcfa) {
+      if (state.currency === "EUR") {
+        const eurValue = amountFcfa / SHOP_CONFIG.exchangeRateEur;
+        return new Intl.NumberFormat("fr-FR", {
+          style: "currency",
+          currency: "EUR"
+        }).format(eurValue);
+      }
+      return new Intl.NumberFormat("fr-FR").format(amountFcfa) + " FCFA";
+    }
+
+    function formatDisplayPhone(rawNumber) {
+      const clean = String(rawNumber).replace(/^228/, "");
+      return clean.replace(/(\d{2})(?=\d)/g, "$1 ").trim();
+    }
+
+    function saveClientPreferences() {
+      localStorage.setItem("elydam_favorites", JSON.stringify(state.favorites));
+      localStorage.setItem("elydam_cart", JSON.stringify(state.cart));
+      localStorage.setItem("elydam_currency", state.currency);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      const msgEl = document.getElementById("toastMessage");
+      msgEl.textContent = message;
+      toast.classList.remove("hidden");
+
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2800);
+    }
+
+    /**
+     * =========================================================================
+     * 5. FILTRAGE, CATÉGORIES DYNAMIQUES & RENDU DU CATALOGUE
+     * =========================================================================
+     */
+    function getAllCategories() {
+      const defaults = ["Vêtements", "Parfums", "Sacs & Maroquinerie", "Bijoux & Accessoires"];
+      const fromProducts = PRODUCTS.map((p) => p.category).filter(Boolean);
+      return Array.from(new Set([...defaults, ...fromProducts]));
+    }
+
+    function renderCategoryNavigation() {
+      const categories = ["Tout", ...getAllCategories()];
+
+      const pillsContainer = document.getElementById("categoryPillsContainer");
+      if (pillsContainer) {
+        pillsContainer.innerHTML = categories
+          .map((cat) => {
+            const isActive = state.selectedCategory === cat;
+            const label = cat === "Tout" ? "Tout le catalogue" : cat;
+            return `
+              <button
+                onclick="setCategory('${cat.replace(/'/g, "\\'")}')"
+                data-pill-cat="${cat}"
+                class="cat-pill shrink-0 px-4 py-2 rounded-full text-sm transition-all ${
+                  isActive
+                    ? "font-bold bg-brand-dark text-white border border-brand-accent/40 shadow-sm"
+                    : "font-medium bg-white text-brand-dark border border-gray-200 hover:border-brand-accent"
+                }"
+              >
+                ${label}
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      const desktopNav = document.getElementById("desktopNavCategories");
+      if (desktopNav) {
+        desktopNav.innerHTML = categories
+          .slice(0, 5)
+          .map((cat) => {
+            const isActive = state.selectedCategory === cat;
+            return `
+              <button
+                onclick="setCategory('${cat.replace(/'/g, "\\'")}')"
+                data-nav-cat="${cat}"
+                class="nav-cat-btn px-3 py-2 rounded-xl text-sm transition-colors ${
+                  isActive
+                    ? "font-bold text-brand-dark bg-brand-goldLight/80"
+                    : "font-medium text-brand-muted hover:text-brand-dark hover:bg-brand-bg"
+                }"
+              >
+                ${cat}
+              </button>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    function renderHeroFeatured() {
+      const container = document.getElementById("heroFeaturedContainer");
+      if (!container) return;
+
+      const featured = PRODUCTS.find((p) => p.id === state.featuredProductId) || PRODUCTS[0];
+
+      if (!featured) {
+        // Affichage différent selon Admin (bouton "+") ou Client (carte élégante de bienvenue)
+        if (state.isAdmin) {
+          container.innerHTML = `
+            <div
+              onclick="openProductEditorModal()"
+              class="cursor-pointer bg-white/10 hover:bg-white/15 backdrop-blur-md rounded-3xl p-8 border-2 border-dashed border-brand-accent/60 shadow-card flex flex-col items-center justify-center text-center min-h-[320px] transition-all group"
+            >
+              <div class="w-16 h-16 rounded-2xl bg-brand-accent text-brand-dark flex items-center justify-center mb-4 transition-transform group-hover:scale-110 shadow-gold">
+                <i data-lucide="plus" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white">Votre vitrine E-LYDAM est prête !</h3>
+              <p class="text-sm text-blue-100/80 max-w-xs mt-1.5">
+                Cliquez ici pour publier votre premier vêtement, parfum ou sac avec son prix et sa photo.
+              </p>
+              <span class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-accent text-brand-dark text-xs font-extrabold">
+                <i data-lucide="plus" class="w-4 h-4"></i> Ajouter mon 1er article
+              </span>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-brand-accent/40 shadow-card flex flex-col items-center justify-center text-center min-h-[320px]">
+              <div class="w-16 h-16 rounded-2xl bg-brand-accent/20 border border-brand-accent/50 text-brand-accent flex items-center justify-center mb-4">
+                <i data-lucide="sparkles" class="w-8 h-8"></i>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">${SHOP_CONFIG.name}</span>
+              <h3 class="font-display font-bold text-xl text-white mt-1.5">Collection Exclusive</h3>
+              <p class="text-sm text-blue-100/80 max-w-xs mt-2 leading-relaxed">
+                Vêtements raffinés, parfums de prestige, sacs et bijoux disponibles à ${SHOP_CONFIG.location}. Contactez-nous sur WhatsApp pour toute demande !
+              </p>
+              <a
+                href="https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Bonjour ${SHOP_CONFIG.name} ! Quels sont vos articles disponibles actuellement ?`)}"
+                target="_blank"
+                rel="noopener"
+                class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-brand-dark text-xs font-extrabold shadow-gold transition-colors"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Écrire sur WhatsApp</span>
+              </a>
+            </div>
+          `;
+        }
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="relative bg-white/10 backdrop-blur-md rounded-3xl p-4 sm:p-5 border border-brand-accent/40 shadow-2xl group">
+          <div class="absolute top-7 left-7 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-sm border border-brand-accent/50 text-amber-200 text-xs font-bold shadow">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-accent"></i>
+            PIÈCE PHARE
+          </div>
+
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-brand-royal relative">
+            <img
+              src="${featured.image}"
+              alt="${featured.name}"
+              onerror="this.src='https://placehold.co/800x600/0B1C47/C89D4C?text=${encodeURIComponent(featured.name)}'"
+              onclick="openProductModal(${featured.id})"
+              class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+
+          <div class="mt-4 flex items-center justify-between gap-4 bg-white rounded-2xl p-3.5 shadow-sm">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accent">${featured.category}</span>
+              <h2 class="font-display font-bold text-base sm:text-lg text-brand-dark mt-0.5 line-clamp-1">
+                ${featured.name}
+              </h2>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span class="font-display font-extrabold text-base sm:text-lg text-brand-dark">${formatPrice(featured.price)}</span>
+                ${featured.oldPrice ? `<span class="text-xs text-gray-400 line-through">${formatPrice(featured.oldPrice)}</span>` : ""}
+              </div>
+            </div>
+
+            <button
+              onclick="openProductModal(${featured.id})"
+              aria-label="Voir l'article phare"
+              class="shrink-0 w-11 h-11 rounded-xl bg-brand-dark hover:bg-brand-accent text-brand-accent hover:text-brand-dark flex items-center justify-center shadow-md transition-all active:scale-90"
+            >
+              <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function getFilteredProducts() {
+      const normalizedQuery = normalizeText(state.searchQuery);
+      const searchTokens = normalizedQuery ? normalizedQuery.split(/\s+/).filter(Boolean) : [];
+
+      let filtered = PRODUCTS.filter((product) => {
+        const matchCategory =
+          state.selectedCategory === "Tout" || product.category === state.selectedCategory;
+        const matchFavorite =
+          !state.onlyFavorites || state.favorites.includes(product.id);
+
+        if (searchTokens.length === 0) {
+          return matchCategory && matchFavorite;
+        }
+
+        // Index de recherche complet : nom, catégorie, description, badge, variantes, spécifications
+        const searchableCorpus = normalizeText(
+          [
+            product.name,
+            product.category,
+            product.description,
+            product.status,
+            ...(product.variants || []),
+            ...(product.specs || [])
+          ].join(" ")
+        );
+
+        const matchQuery = searchTokens.every((token) => searchableCorpus.includes(token));
+        return matchCategory && matchFavorite && matchQuery;
+      });
+
+      switch (state.sortBy) {
+        case "price-asc":
+          filtered.sort((a, b) => a.price - b.price);
+          break;
+        case "price-desc":
+          filtered.sort((a, b) => b.price - a.price);
+          break;
+        case "newest":
+          filtered.sort((a, b) => b.id - a.id);
+          break;
+        case "featured":
+        default:
+          filtered.sort((a, b) => (a.featuredRank || 999) - (b.featuredRank || 999));
+          break;
+      }
+
+      return filtered;
+    }
+
+    function getStatusBadgeHTML(status) {
+      if (!status) return "";
+      const styles = {
+        "Nouveau": "bg-brand-dark text-brand-accent border border-brand-accent/40",
+        "Promo": "bg-brand-accent text-brand-dark font-extrabold",
+        "Stock limité": "bg-amber-100 text-amber-900 border border-amber-300",
+        "Rupture": "bg-gray-900/85 text-white"
+      };
+      const label = status === "Rupture" ? "Rupture de stock" : status;
+      return `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold tracking-wide shadow-sm ${styles[status] || "bg-brand-dark text-white"}">${label}</span>`;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const counter = document.getElementById("resultsCounter");
+
+      const products = getFilteredProducts();
+
+      // État vide élégant côté Client quand aucun produit n'est encore publié
+      if (!state.isAdmin && PRODUCTS.length === 0) {
+        counter.textContent = "Nouvelle collection en cours de préparation";
+        grid.innerHTML = "";
+        grid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        emptyState.innerHTML = `
+          <div class="w-16 h-16 rounded-2xl bg-brand-dark text-brand-accent flex items-center justify-center mx-auto mb-4 shadow-md">
+            <i data-lucide="sparkles" class="w-8 h-8"></i>
+          </div>
+          <h3 class="font-display font-extrabold text-xl text-brand-dark">
+            Nos nouveautés arrivent très bientôt...
+          </h3>
+          <p class="text-sm text-brand-muted max-w-md mx-auto mt-2 leading-relaxed">
+            Notre vitrine est en cours de mise à jour avec nos derniers vêtements, parfums et accessoires. Vous pouvez déjà nous écrire sur WhatsApp pour connaître les articles disponibles en boutique !
+          </p>
+          <a
+            href="https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Bonjour ${SHOP_CONFIG.name} ! Je souhaite découvrir vos articles disponibles.`)}"
+            target="_blank"
+            rel="noopener"
+            class="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-dark hover:bg-brand-royal text-white text-sm font-bold shadow-sm transition-colors"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4 text-brand-accent"></i>
+            <span>Nous contacter sur WhatsApp (${formatDisplayPhone(SHOP_CONFIG.whatsappNumber)})</span>
+          </a>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      counter.textContent =
+        PRODUCTS.length === 0
+          ? "Catalogue vierge — Appuyez sur « + Ajouter un produit » pour publier votre 1er article"
+          : products.length === 0
+            ? "0 article affiché"
+            : `${products.length} article${products.length > 1 ? "s" : ""} disponible${products.length > 1 ? "s" : ""}`;
+
+      if (products.length === 0 && !state.isAdmin) {
+        grid.innerHTML = "";
+        grid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        emptyState.innerHTML = `
+          <div class="w-14 h-14 rounded-2xl bg-brand-goldLight text-brand-dark flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="search-x" class="w-7 h-7 text-brand-accent"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-brand-dark">Aucun article trouvé</h3>
+          <p class="text-sm text-brand-muted max-w-md mx-auto mt-1">
+            Aucun produit ne correspond à votre recherche ou filtre actuel. Essayez d'autres mots-clés.
+          </p>
+          <button
+            onclick="resetAllFilters()"
+            class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-dark text-white text-sm font-semibold hover:bg-brand-royal transition-colors"
+          >
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            Réinitialiser les filtres
+          </button>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      grid.classList.remove("hidden");
+      emptyState.classList.add("hidden");
+
+      // CARTE "+" AFFICHÉE UNIQUEMENT EN MODE ADMINISTRATEUR
+      const addProductCardHTML = state.isAdmin
+        ? `
+          <button
+            type="button"
+            onclick="openProductEditorModal()"
+            aria-label="Ajouter un nouveau produit au catalogue"
+            class="group min-h-[340px] rounded-2xl border-2 border-dashed border-brand-accent/60 hover:border-brand-dark bg-white/80 hover:bg-brand-goldLight/40 p-6 flex flex-col items-center justify-center text-center transition-all duration-300 shadow-soft hover:shadow-card cursor-pointer"
+          >
+            <div class="w-16 h-16 rounded-2xl bg-brand-dark group-hover:bg-brand-accent text-brand-accent group-hover:text-brand-dark flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-md">
+              <i data-lucide="plus" class="w-8 h-8 stroke-[2.5]"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-brand-dark mt-4 transition-colors">
+              Ajouter un produit
+            </h3>
+            <p class="text-xs text-brand-muted mt-1.5 max-w-[210px] leading-relaxed">
+              Appuyez sur le + pour publier un vêtement, parfum ou accessoire avec son prix
+            </p>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-brand-accent group-hover:text-brand-dark">
+              <span>Créer une fiche</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </button>
+        `
+        : "";
+
+      const productsHTML = products
+        .map((product) => {
+          const isFav = state.favorites.includes(product.id);
+          const isOutOfStock = product.status === "Rupture";
+
+          // Boutons crayon/poubelle visibles uniquement en mode Admin
+          const adminCardControlsHTML = state.isAdmin
+            ? `
+              <button
+                onclick="openProductEditorModal(${product.id}, event)"
+                title="Modifier cet article"
+                aria-label="Modifier cet article"
+                class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 hover:bg-brand-dark text-brand-dark hover:text-brand-accent flex items-center justify-center shadow-sm transition-colors"
+              >
+                <i data-lucide="pencil" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+              </button>
+              <button
+                onclick="confirmDeleteProduct(${product.id}, event)"
+                title="Supprimer cet article"
+                aria-label="Supprimer cet article"
+                class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 hover:bg-rose-600 text-brand-dark hover:text-white flex items-center justify-center shadow-sm transition-colors"
+              >
+                <i data-lucide="trash-2" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+              </button>
+            `
+            : "";
+
+          return `
+            <article class="group bg-white rounded-2xl border border-brand-accent/20 overflow-hidden shadow-soft hover:shadow-card transition-all duration-300 flex flex-col">
+              <!-- Zone Image & Badges -->
+              <div class="relative aspect-[4/3] bg-brand-bg overflow-hidden">
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  loading="lazy"
+                  onerror="this.src='https://placehold.co/600x450/FAF8F3/0B1C47?text=${encodeURIComponent(product.name)}'"
+                  onclick="openProductModal(${product.id})"
+                  class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-500 ${isOutOfStock ? "opacity-60 grayscale-[30%]" : ""}"
+                />
+
+                <!-- Badge statut haut gauche -->
+                <div class="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 flex flex-wrap gap-1">
+                  ${getStatusBadgeHTML(product.status)}
+                </div>
+
+                <!-- Actions rapides haut droite : (Admin: Modifier, Supprimer) + Favoris -->
+                <div class="absolute top-2 right-2 sm:top-3 sm:right-3 z-10 flex items-center gap-1 sm:gap-1.5">
+                  ${adminCardControlsHTML}
+                  <button
+                    onclick="toggleFavorite(${product.id}, event)"
+                    aria-label="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}"
+                    class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 hover:bg-white flex items-center justify-center shadow-sm transition-transform active:scale-90"
+                  >
+                    <i data-lucide="heart" class="w-3 h-3 sm:w-3.5 sm:h-3.5 ${isFav ? "fill-rose-500 text-rose-500" : "text-brand-dark"}"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Contenu Carte -->
+              <div class="p-3 sm:p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-brand-accent block truncate">
+                    ${product.category}
+                  </span>
+                  <h3
+                    onclick="openProductModal(${product.id})"
+                    class="font-display font-bold text-xs sm:text-base text-brand-dark mt-0.5 sm:mt-1 line-clamp-2 cursor-pointer group-hover:text-brand-royal transition-colors"
+                  >
+                    ${product.name}
+                  </h3>
+                </div>
+
+                <div class="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-gray-100">
+                  <!-- Prix -->
+                  <div class="flex flex-wrap items-baseline gap-1.5 sm:gap-2 mb-2.5 sm:mb-3.5">
+                    <span class="font-display font-extrabold text-sm sm:text-lg text-brand-dark">
+                      ${formatPrice(product.price)}
+                    </span>
+                    ${
+                      product.oldPrice
+                        ? `<span class="text-[11px] sm:text-xs text-gray-400 line-through">${formatPrice(product.oldPrice)}</span>`
+                        : ""
+                    }
+                  </div>
+
+                  <!-- Boutons d'action -->
+                  <div class="grid grid-cols-1 sm:grid-cols-5 gap-1.5 sm:gap-2">
+                    <button
+                      onclick="openProductModal(${product.id})"
+                      class="sm:col-span-2 py-2 sm:py-2.5 px-2 rounded-xl border border-gray-200 hover:border-brand-accent hover:bg-brand-bg text-[11px] sm:text-xs font-semibold text-brand-dark transition-colors text-center"
+                    >
+                      Détails
+                    </button>
+
+                    <button
+                      onclick="quickAddToCart(${product.id})"
+                      ${isOutOfStock ? "disabled" : ""}
+                      class="sm:col-span-3 py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1 sm:gap-1.5 transition-all ${
+                        isOutOfStock
+                          ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                          : "bg-brand-dark hover:bg-brand-royal text-white shadow-sm active:scale-95"
+                      }"
+                    >
+                      <i data-lucide="${isOutOfStock ? "ban" : "plus"}" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-accent shrink-0"></i>
+                      <span>${isOutOfStock ? "Épuisé" : "Ajouter"}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.innerHTML = addProductCardHTML + productsHTML;
+      lucide.createIcons();
+    }
+
+    /**
+     * =========================================================================
+     * 6. CONTRÔLES DE NAVIGATION, RECHERCHE, TRI & FAVORIS
+     * =========================================================================
+     */
+    function setCategory(category) {
+      state.selectedCategory = category;
+      renderCategoryNavigation();
+      renderProducts();
+    }
+
+    function syncSearchInputsUI(value) {
+      const inputIds = ["desktopSearchInput", "mobileSearchInput", "catalogSearchInput"];
+      const clearBtnIds = ["desktopSearchClearBtn", "mobileSearchClearBtn", "catalogSearchClearBtn"];
+
+      inputIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.value !== value) el.value = value;
+      });
+
+      const hasValue = value.trim().length > 0;
+      clearBtnIds.forEach((id) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        if (hasValue) {
+          btn.classList.remove("hidden");
+        } else {
+          btn.classList.add("hidden");
+        }
+      });
+    }
+
+    function handleSearchInput(value, scrollToCatalog = false) {
+      state.searchQuery = value;
+      syncSearchInputsUI(value);
+      renderProducts();
+
+      if (scrollToCatalog && value.trim().length >= 2) {
+        const catalogEl = document.getElementById("catalogue");
+        if (catalogEl) {
+          const rect = catalogEl.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.75) {
+            catalogEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }
+    }
+
+    function clearSearchInput() {
+      state.searchQuery = "";
+      syncSearchInputsUI("");
+      renderProducts();
+    }
+
+    function handleSortChange(value) {
+      state.sortBy = value;
+      renderProducts();
+    }
+
+    function toggleFavoritesFilter() {
+      state.onlyFavorites = !state.onlyFavorites;
+      const pillBtn = document.getElementById("pillFavFilter");
+      const headerBtn = document.getElementById("headerFavBtn");
+
+      if (state.onlyFavorites) {
+        pillBtn.classList.add("bg-rose-50", "border-rose-300", "text-rose-700");
+        headerBtn.classList.add("bg-rose-50", "border-rose-300", "text-rose-600");
+      } else {
+        pillBtn.classList.remove("bg-rose-50", "border-rose-300", "text-rose-700");
+        headerBtn.classList.remove("bg-rose-50", "border-rose-300", "text-rose-600");
+      }
+
+      renderProducts();
+    }
+
+    function resetAllFilters() {
+      state.selectedCategory = "Tout";
+      state.searchQuery = "";
+      state.sortBy = "featured";
+      state.onlyFavorites = false;
+
+      syncSearchInputsUI("");
+      document.getElementById("sortSelect").value = "featured";
+      document.getElementById("pillFavFilter").classList.remove("bg-rose-50", "border-rose-300", "text-rose-700");
+      document.getElementById("headerFavBtn").classList.remove("bg-rose-50", "border-rose-300", "text-rose-600");
+
+      renderCategoryNavigation();
+      renderProducts();
+    }
+
+    function toggleFavorite(productId, event) {
+      if (event) event.stopPropagation();
+
+      const index = state.favorites.indexOf(productId);
+      if (index === -1) {
+        state.favorites.push(productId);
+        showToast("Ajouté à vos favoris");
+      } else {
+        state.favorites.splice(index, 1);
+        showToast("Retiré des favoris");
+      }
+
+      saveClientPreferences();
+      updateFavoritesUI();
+      renderProducts();
+    }
+
+    function updateFavoritesUI() {
+      const badge = document.getElementById("favCountBadge");
+      const count = state.favorites.length;
+      badge.textContent = count;
+      if (count > 0) {
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function toggleCurrency() {
+      state.currency = state.currency === "FCFA" ? "EUR" : "FCFA";
+      saveClientPreferences();
+
+      document.getElementById("currencyToggleBtn").textContent = state.currency;
+
+      renderHeroFeatured();
+      renderProducts();
+      renderCart();
+      if (state.modalProductId) {
+        openProductModal(state.modalProductId);
+      }
+      showToast(`Devise affichée en ${state.currency}`);
+    }
+
+    /**
+     * =========================================================================
+     * 7. ESPACE VENDEUR : AJOUT, ÉDITION, SUPPRESSION & RÉGLAGES E-LYDAM
+     * =========================================================================
+     */
+    function openProductEditorModal(productId = null, event = null) {
+      if (event) event.stopPropagation();
+      if (!state.isAdmin) {
+        handleAdminAccessClick();
+        return;
+      }
+
+      const modal = document.getElementById("productEditorModal");
+      const form = document.getElementById("productEditorForm");
+      const titleEl = document.getElementById("editorModalTitle");
+      const submitTextEl = document.getElementById("editorSubmitBtnText");
+      const catSelect = document.getElementById("prodCategorySelect");
+      const customCatWrapper = document.getElementById("customCategoryWrapper");
+
+      form.reset();
+      state.editorUploadedImageData = "";
+      customCatWrapper.classList.add("hidden");
+      document.getElementById("imageUploadStatus").textContent =
+        "Sélectionnez une photo depuis votre galerie pour présenter votre article.";
+
+      const categories = getAllCategories();
+      catSelect.innerHTML =
+        categories.map((c) => `<option value="${c}">${c}</option>`).join("") +
+        `<option value="__NEW__">+ Créer une nouvelle catégorie...</option>`;
+
+      if (productId) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+
+        document.getElementById("editProductId").value = product.id;
+        titleEl.textContent = "Modifier l'article";
+        submitTextEl.textContent = "Enregistrer les modifications";
+
+        document.getElementById("prodNameInput").value = product.name;
+        catSelect.value = product.category;
+        document.getElementById("prodStatusSelect").value = product.status || "";
+        document.getElementById("prodPriceInput").value = product.price;
+        document.getElementById("prodOldPriceInput").value = product.oldPrice || "";
+        document.getElementById("prodVariantsLabelInput").value = product.variantsLabel || "Option";
+        document.getElementById("prodVariantsInput").value = (product.variants || []).join(", ");
+        document.getElementById("prodDescInput").value = product.description || "";
+        document.getElementById("prodFeaturedCheckbox").checked = state.featuredProductId === product.id;
+
+        if (product.image && product.image.startsWith("data:")) {
+          state.editorUploadedImageData = product.image;
+          document.getElementById("imageUploadStatus").textContent = "Photo importée conservée.";
+        } else {
+          document.getElementById("prodImageUrlInput").value = product.image || "";
+        }
+      } else {
+        document.getElementById("editProductId").value = "";
+        titleEl.textContent = `Ajouter un article — ${SHOP_CONFIG.name}`;
+        submitTextEl.textContent = "Publier dans le catalogue";
+        document.getElementById("prodFeaturedCheckbox").checked = PRODUCTS.length === 0;
+      }
+
+      updateEditorLivePreview();
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    }
+
+    function closeProductEditorModal() {
+      document.getElementById("productEditorModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function handleEditorCategoryChange(value) {
+      const wrapper = document.getElementById("customCategoryWrapper");
+      const customInput = document.getElementById("prodCustomCategoryInput");
+      if (value === "__NEW__") {
+        wrapper.classList.remove("hidden");
+        customInput.required = true;
+        customInput.focus();
+      } else {
+        wrapper.classList.add("hidden");
+        customInput.required = false;
+      }
+      updateEditorLivePreview();
+    }
+
+    function handleProductImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById("imageUploadStatus");
+      statusEl.textContent = "Compression et optimisation de la photo...";
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const MAX_WIDTH = 800;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > MAX_WIDTH) {
+            height = Math.round((height * MAX_WIDTH) / width);
+            width = MAX_WIDTH;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+
+          state.editorUploadedImageData = canvas.toDataURL("image/jpeg", 0.8);
+          document.getElementById("prodImageUrlInput").value = "";
+          statusEl.textContent = `Photo optimisée (${file.name})`;
+          updateEditorLivePreview();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleProductImageUrlInput(url) {
+      if (url.trim() !== "") {
+        state.editorUploadedImageData = "";
+      }
+      updateEditorLivePreview();
+    }
+
+    function updateEditorLivePreview() {
+      const name = document.getElementById("prodNameInput").value.trim() || "Nom de votre article";
+      const catSelectVal = document.getElementById("prodCategorySelect").value;
+      const customCatVal = document.getElementById("prodCustomCategoryInput").value.trim();
+      const category = catSelectVal === "__NEW__" ? customCatVal || "Nouvelle catégorie" : catSelectVal;
+      const status = document.getElementById("prodStatusSelect").value;
+      const price = Number(document.getElementById("prodPriceInput").value) || 0;
+      const oldPrice = Number(document.getElementById("prodOldPriceInput").value) || 0;
+      const urlImg = document.getElementById("prodImageUrlInput").value.trim();
+
+      const imageSrc =
+        state.editorUploadedImageData ||
+        urlImg ||
+        `https://placehold.co/600x450/FAF8F3/0B1C47?text=${encodeURIComponent(name)}`;
+
+      document.getElementById("previewCardName").textContent = name;
+      document.getElementById("previewCardCat").textContent = category;
+      document.getElementById("previewCardPrice").textContent = formatPrice(price);
+      document.getElementById("previewCardImg").src = imageSrc;
+      document.getElementById("previewCardBadge").innerHTML = getStatusBadgeHTML(status);
+
+      const oldPriceEl = document.getElementById("previewCardOldPrice");
+      if (oldPrice > price) {
+        oldPriceEl.textContent = formatPrice(oldPrice);
+        oldPriceEl.classList.remove("hidden");
+      } else {
+        oldPriceEl.classList.add("hidden");
+      }
+
+      const eurApprox = (price / SHOP_CONFIG.exchangeRateEur).toFixed(2).replace(".", ",");
+      document.getElementById("prodPriceEurHint").textContent = `Soit environ ${eurApprox} €`;
+    }
+
+    async function saveProductFromEditor(event) {
+      event.preventDefault();
+      if (!state.isAdmin) return;
+
+      const editId = Number(document.getElementById("editProductId").value);
+      const name = document.getElementById("prodNameInput").value.trim();
+      const catSelectVal = document.getElementById("prodCategorySelect").value;
+      const customCatVal = document.getElementById("prodCustomCategoryInput").value.trim();
+      const category = catSelectVal === "__NEW__" ? customCatVal : catSelectVal;
+      const status = document.getElementById("prodStatusSelect").value || null;
+      const price = Number(document.getElementById("prodPriceInput").value) || 0;
+      const oldPriceRaw = Number(document.getElementById("prodOldPriceInput").value);
+      const oldPrice = oldPriceRaw > price ? oldPriceRaw : null;
+      const urlImg = document.getElementById("prodImageUrlInput").value.trim();
+      const variantsLabel = document.getElementById("prodVariantsLabelInput").value.trim() || "Option";
+      const variantsRaw = document.getElementById("prodVariantsInput").value.trim();
+      const variants = variantsRaw
+        ? variantsRaw.split(",").map((v) => v.trim()).filter(Boolean)
+        : ["Standard"];
+      const description =
+        document.getElementById("prodDescInput").value.trim() ||
+        `Pièce sélectionnée avec soin par ${SHOP_CONFIG.name}. Disponible à ${SHOP_CONFIG.location}.`;
+      const isFeatured = document.getElementById("prodFeaturedCheckbox").checked;
+
+      const finalImage =
+        state.editorUploadedImageData ||
+        urlImg ||
+        `https://placehold.co/600x450/FAF8F3/0B1C47?text=${encodeURIComponent(name)}`;
+
+      let savedProduct = null;
+
+      if (editId) {
+        const idx = PRODUCTS.findIndex((p) => p.id === editId);
+        if (idx !== -1) {
+          PRODUCTS[idx] = {
+            ...PRODUCTS[idx],
+            isDemo: false,
+            name,
+            category,
+            price,
+            oldPrice,
+            status,
+            image: finalImage,
+            variantsLabel,
+            variants,
+            description
+          };
+          savedProduct = PRODUCTS[idx];
+          if (isFeatured) state.featuredProductId = editId;
+          showToast(`"${name}" mis à jour !`);
+        }
+      } else {
+        const newId = Date.now();
+        savedProduct = {
+          id: newId,
+          isDemo: false,
+          name,
+          category,
+          price,
+          oldPrice,
+          status,
+          isNew: true,
+          featuredRank: 0,
+          image: finalImage,
+          variantsLabel,
+          variants,
+          description,
+          specs: [`Qualité vérifiée ${SHOP_CONFIG.name}`, `Disponible à ${SHOP_CONFIG.location}`]
+        };
+        PRODUCTS.unshift(savedProduct);
+        if (isFeatured || PRODUCTS.length === 1) {
+          state.featuredProductId = newId;
+        }
+        showToast(`"${name}" publié dans votre catalogue !`);
+      }
+
+      if (savedProduct) {
+        await persistProductToCloud(savedProduct);
+      }
+      if (isFeatured || PRODUCTS.length === 1) {
+        await persistShopSettingsToCloud();
+      }
+
+      closeProductEditorModal();
+      renderCategoryNavigation();
+      renderHeroFeatured();
+      renderProducts();
+    }
+
+    function confirmDeleteProduct(productId, event) {
+      if (event) event.stopPropagation();
+      if (!state.isAdmin) return;
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      openConfirmDialog(
+        "Supprimer cet article ?",
+        `L'article "${product.name}" sera retiré définitivement de votre catalogue en ligne.`,
+        async () => {
+          PRODUCTS = PRODUCTS.filter((p) => p.id !== productId);
+          state.cart = state.cart.filter((item) => item.productId !== productId);
+          state.favorites = state.favorites.filter((id) => id !== productId);
+          if (state.featuredProductId === productId) {
+            state.featuredProductId = PRODUCTS[0]?.id || 0;
+            await persistShopSettingsToCloud();
+          }
+          await deleteProductFromCloud(productId);
+          saveClientPreferences();
+          renderCategoryNavigation();
+          renderHeroFeatured();
+          renderProducts();
+          renderCart();
+          updateFavoritesUI();
+          showToast("Article supprimé");
+        }
+      );
+    }
+
+    function openClearAllProductsConfirm() {
+      if (!state.isAdmin) return;
+      openConfirmDialog(
+        "Vider tout le catalogue ?",
+        "Tous les articles enregistrés seront supprimés de votre boutique.",
+        async () => {
+          const idsToDelete = PRODUCTS.map((p) => p.id);
+          PRODUCTS = [];
+          state.cart = [];
+          state.favorites = [];
+          state.featuredProductId = 0;
+          saveClientPreferences();
+          for (const id of idsToDelete) {
+            await deleteProductFromCloud(id);
+          }
+          await persistShopSettingsToCloud();
+          renderCategoryNavigation();
+          renderHeroFeatured();
+          renderProducts();
+          renderCart();
+          updateFavoritesUI();
+          showToast("Catalogue vidé !");
+        }
+      );
+    }
+
+    function openConfirmDialog(title, text, onConfirmCallback) {
+      document.getElementById("confirmDialogTitle").textContent = title;
+      document.getElementById("confirmDialogText").textContent = text;
+      const actionBtn = document.getElementById("confirmDialogActionBtn");
+      actionBtn.onclick = () => {
+        onConfirmCallback();
+        closeConfirmDialog();
+      };
+      document.getElementById("confirmDialogModal").classList.remove("hidden");
+    }
+
+    function closeConfirmDialog() {
+      document.getElementById("confirmDialogModal").classList.add("hidden");
+    }
+
+    function openShopSettingsModal() {
+      if (!state.isAdmin) {
+        handleAdminAccessClick();
+        return;
+      }
+      document.getElementById("settingShopName").value = SHOP_CONFIG.name;
+      document.getElementById("settingSlogan").value = SHOP_CONFIG.slogan;
+      document.getElementById("settingLocation").value = SHOP_CONFIG.location;
+      document.getElementById("settingHours").value = SHOP_CONFIG.hours;
+      document.getElementById("settingWhatsapp").value = SHOP_CONFIG.whatsappNumber;
+      document.getElementById("settingAdminPin").value = SHOP_CONFIG.adminPin;
+      document.getElementById("shopSettingsModal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeShopSettingsModal() {
+      document.getElementById("shopSettingsModal").classList.add("hidden");
+    }
+
+    async function saveShopSettings(event) {
+      event.preventDefault();
+      if (!state.isAdmin) return;
+
+      const newName = document.getElementById("settingShopName").value.trim() || "E-LYDAM";
+      const newSlogan = document.getElementById("settingSlogan").value.trim() || "Elle s'habille, elle brille";
+      const newLocation = document.getElementById("settingLocation").value.trim() || "Lomé - Togo 2000";
+      const newHours = document.getElementById("settingHours").value.trim() || "Ouvert 24h/24 • Du lundi au dimanche (7j/7)";
+      const newWhatsapp = document.getElementById("settingWhatsapp").value.replace(/[^0-9]/g, "") || "22891818119";
+      const newPin = document.getElementById("settingAdminPin").value.trim() || SHOP_CONFIG.adminPin;
+
+      SHOP_CONFIG.name = newName;
+      SHOP_CONFIG.slogan = newSlogan;
+      SHOP_CONFIG.location = newLocation;
+      SHOP_CONFIG.hours = newHours;
+      SHOP_CONFIG.whatsappNumber = newWhatsapp;
+      SHOP_CONFIG.adminPin = newPin;
+
+      await persistShopSettingsToCloud();
+      applyShopBranding();
+      closeShopSettingsModal();
+      showToast("Paramètres enregistrés et synchronisés !");
+    }
+
+    function applyShopBranding() {
+      const initial = SHOP_CONFIG.name.charAt(0).toUpperCase() || "E";
+      const formattedPhone = formatDisplayPhone(SHOP_CONFIG.whatsappNumber);
+      const waBaseUrl = `https://wa.me/${SHOP_CONFIG.whatsappNumber}`;
+
+      document.getElementById("shopLogoInitial").textContent = initial;
+      document.getElementById("shopHeaderName").textContent = SHOP_CONFIG.name;
+      document.getElementById("shopHeaderSlogan").textContent = SHOP_CONFIG.slogan;
+      document.getElementById("footerShopName").textContent = SHOP_CONFIG.name;
+      document.getElementById("footerCopyrightName").textContent = SHOP_CONFIG.name;
+      document.getElementById("topBarSlogan").textContent = `« ${SHOP_CONFIG.slogan} »`;
+      document.getElementById("footerSloganText").textContent = `« ${SHOP_CONFIG.slogan} »`;
+
+      document.getElementById("topBarLocation").textContent = SHOP_CONFIG.location;
+      document.getElementById("footerLocationText").textContent = SHOP_CONFIG.location;
+      document.getElementById("contactLocationHighlight").textContent = SHOP_CONFIG.location;
+
+      document.getElementById("topBarHours").textContent = SHOP_CONFIG.hours;
+      document.getElementById("footerHoursText").textContent = SHOP_CONFIG.hours;
+      document.getElementById("contactHoursHighlight").textContent = SHOP_CONFIG.hours;
+
+      document.getElementById("topBarPhoneText").textContent = formattedPhone;
+      document.getElementById("footerPhoneText").textContent = `+228 ${formattedPhone}`;
+      document.getElementById("topBarWhatsappLink").href = waBaseUrl;
+      document.getElementById("heroWhatsappBtn").href = `${waBaseUrl}?text=${encodeURIComponent(`Bonjour ${SHOP_CONFIG.name} ! Je souhaite avoir des renseignements sur vos articles.`)}`;
+      document.getElementById("contactWhatsappBtn").href = `${waBaseUrl}?text=${encodeURIComponent(`Bonjour ${SHOP_CONFIG.name} ! Je viens de votre catalogue en ligne.`)}`;
+      document.getElementById("contactPhoneBtn").href = `tel:+${SHOP_CONFIG.whatsappNumber}`;
+
+      const heroWhatsappLabel = document.querySelector("#heroWhatsappBtn span");
+      if (heroWhatsappLabel) heroWhatsappLabel.textContent = `WhatsApp : ${formattedPhone}`;
+      const contactWhatsappLabel = document.querySelector("#contactWhatsappBtn span");
+      if (contactWhatsappLabel) contactWhatsappLabel.textContent = `WhatsApp : ${formattedPhone}`;
+      const contactPhoneLabel = document.querySelector("#contactPhoneBtn span");
+      if (contactPhoneLabel) contactPhoneLabel.textContent = `Appeler le ${formattedPhone}`;
+      const cartWhatsappLabel = document.querySelector("#cartFooter button span");
+      if (cartWhatsappLabel) cartWhatsappLabel.textContent = `Commander sur WhatsApp (${formattedPhone})`;
+
+      document.title = `${SHOP_CONFIG.name} — ${SHOP_CONFIG.slogan} | ${SHOP_CONFIG.location}`;
+    }
+
+    /**
+     * =========================================================================
+     * 8. FENÊTRE MODALE DÉTAIL PRODUIT
+     * =========================================================================
+     */
+    function openProductModal(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      state.modalProductId = product.id;
+      state.modalSelectedVariant = product.variants && product.variants.length > 0 ? product.variants[0] : "Standard";
+      state.modalQuantity = 1;
+
+      const isOutOfStock = product.status === "Rupture";
+
+      document.getElementById("modalImage").src = product.image;
+      document.getElementById("modalImage").alt = product.name;
+      document.getElementById("modalBadgeContainer").innerHTML = getStatusBadgeHTML(product.status);
+      document.getElementById("modalCategory").textContent = product.category;
+      document.getElementById("modalTitle").textContent = product.name;
+      document.getElementById("modalPrice").textContent = formatPrice(product.price);
+
+      const oldPriceEl = document.getElementById("modalOldPrice");
+      if (product.oldPrice) {
+        oldPriceEl.textContent = formatPrice(product.oldPrice);
+        oldPriceEl.classList.remove("hidden");
+      } else {
+        oldPriceEl.classList.add("hidden");
+      }
+
+      const availEl = document.getElementById("modalAvailability");
+      if (isOutOfStock) {
+        availEl.className = "mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-rose-600";
+        availEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> Temporairement en rupture de stock`;
+      } else {
+        availEl.className = "mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700";
+        availEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> En stock • Disponible à ${SHOP_CONFIG.location}`;
+      }
+
+      document.getElementById("modalDescription").textContent = product.description;
+
+      const specsEl = document.getElementById("modalSpecs");
+      specsEl.innerHTML = (product.specs || [])
+        .map(
+          (spec) => `
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-brand-accent shrink-0"></i>
+              <span>${spec}</span>
+            </li>
+          `
+        )
+        .join("");
+
+      const variantsLabelEl = document.getElementById("modalVariantsLabel");
+      const variantsContainer = document.getElementById("modalVariantsContainer");
+      variantsLabelEl.textContent = product.variantsLabel || "Option";
+      variantsContainer.innerHTML = (product.variants || ["Standard"])
+        .map((variant, idx) => {
+          const isSelected = idx === 0;
+          return `
+            <button
+              type="button"
+              onclick="selectModalVariant('${variant.replace(/'/g, "\\'")}', this)"
+              class="variant-chip px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+                isSelected
+                  ? "border-brand-dark bg-brand-dark text-white"
+                  : "border-gray-200 bg-white text-brand-dark hover:border-brand-accent"
+              }"
+            >
+              ${variant}
+            </button>
+          `;
+        })
+        .join("");
+
+      document.getElementById("modalQtyValue").textContent = "1";
+
+      const addBtn = document.getElementById("modalAddToCartBtn");
+      const waBtn = document.getElementById("modalDirectWhatsappBtn");
+      addBtn.disabled = isOutOfStock;
+      waBtn.disabled = isOutOfStock;
+
+      if (isOutOfStock) {
+        addBtn.className = "flex-1 py-3 px-5 rounded-xl bg-gray-200 text-gray-400 font-bold text-sm inline-flex items-center justify-center gap-2 cursor-not-allowed";
+        waBtn.classList.add("opacity-50", "cursor-not-allowed");
+      } else {
+        addBtn.className = "flex-1 py-3 px-5 rounded-xl bg-brand-dark hover:bg-brand-royal text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm";
+        waBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      }
+
+      document.getElementById("productModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.add("hidden");
+      document.body.style.overflow = "";
+      state.modalProductId = null;
+    }
+
+    function selectModalVariant(variant, btnElement) {
+      state.modalSelectedVariant = variant;
+      document.querySelectorAll(".variant-chip").forEach((chip) => {
+        chip.classList.remove("border-brand-dark", "bg-brand-dark", "text-white");
+        chip.classList.add("border-gray-200", "bg-white", "text-brand-dark");
+      });
+      btnElement.classList.remove("border-gray-200", "bg-white", "text-brand-dark");
+      btnElement.classList.add("border-brand-dark", "bg-brand-dark", "text-white");
+    }
+
+    function updateModalQuantity(delta) {
+      state.modalQuantity = Math.max(1, Math.min(20, state.modalQuantity + delta));
+      document.getElementById("modalQtyValue").textContent = state.modalQuantity;
+    }
+
+    function addModalProductToCart() {
+      if (!state.modalProductId) return;
+      addToCart(state.modalProductId, state.modalQuantity, state.modalSelectedVariant);
+      closeProductModal();
+      openCartDrawer();
+    }
+
+    function orderSingleProductWhatsApp() {
+      const product = PRODUCTS.find((p) => p.id === state.modalProductId);
+      if (!product || product.status === "Rupture") return;
+
+      const total = product.price * state.modalQuantity;
+      const lines = [
+        `Bonjour *${SHOP_CONFIG.name}* ! Je souhaite commander cet article :`,
+        ``,
+        `• *${product.name}*`,
+        `  Option : ${state.modalSelectedVariant}`,
+        `  Quantité : ${state.modalQuantity}`,
+        `  Prix unitaire : ${formatPrice(product.price)}`,
+        `*Total estimé : ${formatPrice(total)}*`,
+        ``,
+        `Merci de me confirmer la disponibilité et les modalités de livraison.`
+      ];
+
+      const url = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    /**
+     * =========================================================================
+     * 9. PANIER LÉGER & GÉNÉRATEUR DE RÉCAPITULATIF DE COMMANDE
+     * =========================================================================
+     */
+    function quickAddToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product || product.status === "Rupture") return;
+
+      const defaultVariant = product.variants && product.variants.length > 0 ? product.variants[0] : "Standard";
+      addToCart(productId, 1, defaultVariant);
+      showToast(`"${product.name}" ajouté au panier`);
+    }
+
+    function addToCart(productId, quantity = 1, variant = "Standard") {
+      const existingIndex = state.cart.findIndex(
+        (item) => item.productId === productId && item.variant === variant
+      );
+
+      if (existingIndex !== -1) {
+        state.cart[existingIndex].quantity += quantity;
+      } else {
+        state.cart.push({ productId, quantity, variant });
+      }
+
+      saveClientPreferences();
+      renderCart();
+    }
+
+    function updateCartItemQuantity(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].quantity += delta;
+
+      if (state.cart[index].quantity <= 0) {
+        state.cart.splice(index, 1);
+      }
+
+      saveClientPreferences();
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      saveClientPreferences();
+      renderCart();
+      showToast("Article retiré du panier");
+    }
+
+    function clearCart() {
+      state.cart = [];
+      saveClientPreferences();
+      renderCart();
+      showToast("Panier vidé");
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItemsContainer");
+      const footer = document.getElementById("cartFooter");
+      const headerBadge = document.getElementById("cartCountBadge");
+      const drawerBadge = document.getElementById("drawerCartCount");
+      const subtotalEl = document.getElementById("cartSubtotal");
+
+      const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+      headerBadge.textContent = totalItems;
+      drawerBadge.textContent = totalItems;
+
+      if (state.cart.length === 0) {
+        footer.classList.add("hidden");
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-2xl bg-brand-bg border border-brand-accent/30 text-brand-accent flex items-center justify-center mb-4">
+              <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-brand-dark">Votre panier est vide</h3>
+            <p class="text-xs text-brand-muted max-w-xs mt-1 leading-relaxed">
+              Parcourez nos vêtements, parfums, sacs et bijoux et ajoutez vos coups de cœur pour préparer votre commande.
+            </p>
+            <button
+              onclick="closeCartDrawer()"
+              class="mt-5 px-5 py-2.5 rounded-xl bg-brand-dark text-white text-xs font-bold hover:bg-brand-royal transition-colors"
+            >
+              Découvrir le catalogue
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      footer.classList.remove("hidden");
+      let subtotalFcfa = 0;
+
+      container.innerHTML = state.cart
+        .map((item, index) => {
+          const product = PRODUCTS.find((p) => p.id === item.productId);
+          if (!product) return "";
+
+          const lineTotal = product.price * item.quantity;
+          subtotalFcfa += lineTotal;
+
+          return `
+            <div class="flex gap-3.5 p-3 rounded-2xl bg-brand-bg border border-brand-accent/20">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                onerror="this.src='https://placehold.co/120x120/FAF8F3/0B1C47?text=E-LYDAM'"
+                class="w-20 h-20 rounded-xl object-cover bg-white shrink-0"
+              />
+              <div class="flex-1 min-w-0 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-brand-dark line-clamp-1">
+                      ${product.name}
+                    </h4>
+                    <span class="text-[11px] text-brand-muted block mt-0.5">${item.variant}</span>
+                  </div>
+                  <button
+                    onclick="removeCartItem(${index})"
+                    aria-label="Supprimer cet article"
+                    class="text-gray-400 hover:text-rose-500 p-1 transition-colors"
+                  >
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between mt-2">
+                  <span class="font-display font-extrabold text-xs sm:text-sm text-brand-dark">
+                    ${formatPrice(lineTotal)}
+                  </span>
+
+                  <div class="inline-flex items-center bg-white border border-gray-200 rounded-lg p-0.5">
+                    <button
+                      onclick="updateCartItemQuantity(${index}, -1)"
+                      aria-label="Réduire"
+                      class="w-6 h-6 flex items-center justify-center text-xs font-bold text-brand-dark hover:bg-brand-bg rounded"
+                    >
+                      -
+                    </button>
+                    <span class="w-7 text-center text-xs font-bold">${item.quantity}</span>
+                    <button
+                      onclick="updateCartItemQuantity(${index}, 1)"
+                      aria-label="Augmenter"
+                      class="w-6 h-6 flex items-center justify-center text-xs font-bold text-brand-dark hover:bg-brand-bg rounded"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      subtotalEl.textContent = formatPrice(subtotalFcfa);
+      lucide.createIcons();
+    }
+
+    function openCartDrawer() {
+      renderCart();
+      document.getElementById("cartDrawerOverlay").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cartDrawerOverlay").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function buildOrderSummaryText() {
+      const customerName = document.getElementById("customerName").value.trim();
+      const customerZone = document.getElementById("customerZone").value;
+
+      let subtotalFcfa = 0;
+      const itemLines = state.cart
+        .map((item, idx) => {
+          const product = PRODUCTS.find((p) => p.id === item.productId);
+          if (!product) return "";
+          const lineTotal = product.price * item.quantity;
+          subtotalFcfa += lineTotal;
+          return `${idx + 1}. *${product.name}* (${item.variant}) × ${item.quantity} = ${formatPrice(lineTotal)}`;
+        })
+        .filter(Boolean);
+
+      const messageParts = [
+        `Bonjour *${SHOP_CONFIG.name}* ! Voici ma commande depuis votre boutique en ligne :`,
+        ``,
+        ...itemLines,
+        ``,
+        `*Sous-total estimé : ${formatPrice(subtotalFcfa)}*`,
+        `Mode / Lieu : ${customerZone}`,
+        customerName ? `Client : ${customerName}` : null,
+        ``,
+        `Merci de me confirmer la disponibilité et la livraison !`
+      ].filter((line) => line !== null);
+
+      return messageParts.join("\n");
+    }
+
+    function checkoutViaWhatsApp() {
+      if (state.cart.length === 0) return;
+      const text = buildOrderSummaryText();
+      const whatsappUrl = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+      window.open(whatsappUrl, "_blank", "noopener");
+    }
+
+    function copyOrderSummary() {
+      if (state.cart.length === 0) return;
+      const text = buildOrderSummaryText().replace(/\*/g, "");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+        showToast("Récapitulatif de commande copié !");
+      } catch (err) {
+        showToast("Impossible de copier automatiquement");
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // Exposition globale des fonctions appelées par les attributs HTML onclick/oninput/onsubmit
+    Object.assign(window, {
+      setCategory,
+      handleSearchInput,
+      clearSearchInput,
+      handleSortChange,
+      toggleFavoritesFilter,
+      resetAllFilters,
+      toggleFavorite,
+      toggleCurrency,
+      openProductEditorModal,
+      closeProductEditorModal,
+      handleEditorCategoryChange,
+      handleProductImageUpload,
+      handleProductImageUrlInput,
+      updateEditorLivePreview,
+      saveProductFromEditor,
+      confirmDeleteProduct,
+      openClearAllProductsConfirm,
+      openConfirmDialog,
+      closeConfirmDialog,
+      openShopSettingsModal,
+      closeShopSettingsModal,
+      saveShopSettings,
+      handleAdminAccessClick,
+      closeAdminPinModal,
+      verifyAdminPin,
+      exitAdminMode,
+      openProductModal,
+      closeProductModal,
+      selectModalVariant,
+      updateModalQuantity,
+      addModalProductToCart,
+      orderSingleProductWhatsApp,
+      quickAddToCart,
+      updateCartItemQuantity,
+      removeCartItem,
+      clearCart,
+      openCartDrawer,
+      closeCartDrawer,
+      checkoutViaWhatsApp,
+      copyOrderSummary
+    });
+
+    /**
+     * =========================================================================
+     * 10. INITIALISATION AU CHARGEMENT DE LA PAGE
+     * =========================================================================
+     */
+    document.addEventListener("DOMContentLoaded", async () => {
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeProductModal();
+          closeCartDrawer();
+          closeProductEditorModal();
+          closeShopSettingsModal();
+          closeAdminPinModal();
+          closeConfirmDialog();
+        }
+      });
+
+      applyShopBranding();
+      document.getElementById("currencyToggleBtn").textContent = state.currency;
+
+      renderCategoryNavigation();
+      updateFavoritesUI();
+      renderCart();
+      applyRoleUI();
+
+      // Démarrage de la synchronisation en ligne en temps réel
+      await initCloudSync();
+      renderCategoryNavigation();
+      applyRoleUI();
+    });
+  </script>
+</body>
+</html>
